@@ -3,6 +3,7 @@ import {
   experiences,
   heroContent,
   navLinks,
+  ROUTES,
   projects,
   professionalProjects,
   skillCards,
@@ -18,16 +19,32 @@ export const en = {
   nav: {
     links: navLinks.map((item) => {
       const map: Record<string, string> = {
-        "#hero": "Home",
-        "#skills": "Toolkit",
-        "#about": "About",
-        "#experience": "Experience",
-        "#projects": "Projects",
-        "#education": "Education",
-        "#contact": "Contact",
+        [ROUTES.home]: "Home",
+        [ROUTES.offer]: "Services",
+        [ROUTES.projects]: "Projects",
+        [ROUTES.about]: "About",
+        [ROUTES.contact]: "Contact",
       };
       return { ...item, label: map[item.href] ?? item.label };
     }),
+    next: "Next stop",
+    sections: {
+      hero: "Home",
+      doors: "Where to start",
+      "home-offer": "What I offer",
+      "home-work": "Recent work",
+      contact: "Contact",
+      products: "Products",
+      services: "Services",
+      process: "How I work",
+      "projects-personal": "Personal",
+      "projects-professional": "Professional",
+      about: "Profile",
+      experience: "Experience",
+      skills: "Toolkit",
+      education: "Education",
+      terminal: "Console",
+    } as Record<string, string>,
   },
   hero: {
     ...heroContent,
@@ -39,7 +56,7 @@ export const en = {
       "I believe in simple software, explainable decisions and deliveries that don't break trust.",
     ctas: {
       ...heroContent.ctas,
-      primary: { ...heroContent.ctas.primary, label: "View projects" },
+      primary: { ...heroContent.ctas.primary, label: "What I offer" },
       secondary: {
         ...heroContent.ctas.secondary,
         label: "Download CV",
@@ -51,10 +68,12 @@ export const en = {
   about: {
     ...aboutContent,
     eyebrow: "Profile",
+    photoCaption: "Photo · 2022",
+    photoCaptionNow: "Now",
     pullQuote: "I like things to work, and I like knowing why they work even more.",
     title: "Multidisciplinary by choice",
     description:
-      "Full stack development and DevOps since 2021, always in Madrid.",
+      "Full stack development and DevOps since 2021.",
     textBlocks: [
       "I started in 2021 at Atos, on Spanish Ministry of Defence projects. Then Fervimax (FCC) sharpening DevOps and testing, and Inetum modernizing critical interfaces for the Air Force. Now at Seres, automating the deployment cycle of the central platform.",
       "Multidisciplinary profile with experience across the full software development lifecycle: analysis, design, implementation, deployment and maintenance. I handle the modern web stack (Angular, React, Java/Spring, Node) alongside the DevOps layer that automates the cycle (GitLab CI/CD, Nexus, Maven, Docker) and a fresh layer of AI-agent-assisted development to accelerate repetitive work and focus energy where it matters.",
@@ -395,6 +414,99 @@ export const en = {
         details,
       };
     }),
+  },
+  home: {
+    doors: {
+      eyebrow: "Where to start",
+      client: {
+        tag: "For clients",
+        title: "Work with me",
+        body: "Products that already work and bespoke services: AI automation, websites and deployments.",
+        cta: "See what I offer",
+      },
+      recruiter: {
+        tag: "For teams and recruiters",
+        title: "My background",
+        body: "Experience since 2021, stack, education and the CV as a PDF.",
+        cta: "See my background",
+      },
+    },
+    offer: { eyebrow: "What I offer", title: "How I can help", more: "See products and services" },
+    work: { eyebrow: "Selection", title: "Recent work", more: "All projects" },
+  },
+  offer: {
+    eyebrow: "What I offer",
+    title: "Products and services",
+    description: "Systems I already use and can set up for you, and bespoke work when your case does not fit in a box.",
+    kinds: { product: "Product", service: "Service" },
+    interest: "I am interested",
+    proof: "See it in projects",
+    products: {
+      label: "Products",
+      description: "Ready-made systems I adapt to your case. Fixed scope and a quick start.",
+      items: [
+        {
+          id: "marketing",
+          title: "Automated marketing team",
+          status: "In development",
+          summary:
+            "A team of AI agents that plans, writes and prepares your business content. You review and approve.",
+          points: ["Editorial calendar and drafts", "Tuned to your voice and channels", "Nothing goes out without your sign-off"],
+        },
+        {
+          id: "brian",
+          title: "Your own Brian",
+          status: "In personal use",
+          summary:
+            "A second brain with an assistant: you jot things down, ask, and get daily summaries, to-dos and whatever you left half done.",
+          points: ["Notes, to-dos and lists in one place", "A daily summary of where you stand", "Built around you: your topics and routines"],
+        },
+      ],
+    },
+    services: {
+      label: "Services",
+      description: "Bespoke work, from the first conversation to delivery.",
+      items: [
+        {
+          id: "web",
+          title: "Bespoke websites",
+          summary: "From design to launch: fast websites, multilingual when needed and easy to maintain.",
+          points: ["Design and development", "Technical SEO and performance", "Domain and deployment"],
+          proof: true,
+        },
+        {
+          id: "automation",
+          title: "Automation with AI agents",
+          summary: "I find the repetitive parts of your day and turn them into a flow that runs on its own, with oversight where it matters.",
+          points: ["Process analysis", "Custom agents and flows", "Human review at the key steps"],
+          proof: false,
+        },
+        {
+          id: "devops",
+          title: "CI/CD and deployments",
+          summary: "Pipelines, environments and reproducible deployments: what I do every day as a DevOps Engineer.",
+          points: ["Build and test pipelines", "Automated deployment", "Documented release cycle"],
+          proof: false,
+        },
+        {
+          id: "advice",
+          title: "Technical guidance",
+          summary: "A project review, a stack decision or hands-on training in AI-assisted development.",
+          points: ["Code and architecture review", "Stack selection", "Hands-on sessions with your team"],
+          proof: false,
+        },
+      ],
+    },
+    process: {
+      label: "How I work",
+      description: "Four steps, no surprises.",
+      steps: [
+        { title: "Conversation", body: "You tell me the problem. If I am not the right person, I will say so." },
+        { title: "Proposal", body: "Scope, timeline and price, in writing." },
+        { title: "Build", body: "Short deliveries you can see and try." },
+        { title: "Handover", body: "Documented and in your hands, with support at launch." },
+      ],
+    },
   },
   contact: {
     eyebrow: "Contact",

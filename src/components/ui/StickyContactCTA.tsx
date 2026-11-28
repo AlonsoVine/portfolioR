@@ -1,7 +1,10 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/i18n";
+import { ROUTES } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import { useScrollingDown } from "@/lib/useScrollingDown";
 
@@ -10,13 +13,14 @@ export function StickyContactCTA() {
 	const label = dict.ui.contactCta;
 	const [inRange, setShow] = useState(false);
 	const reading = useScrollingDown();
-	const show = inRange && !reading;
+	const onContact = usePathname().startsWith(ROUTES.contact.replace(/\/$/, ""));
+	const show = inRange && !reading && !onContact;
 
 	useEffect(() => {
 		const onScroll = () => {
 			const max = document.documentElement.scrollHeight - window.innerHeight;
 			const pct = max > 0 ? window.scrollY / max : 0;
-			// Aparece pasada la portada y se retira al llegar a Contacto
+			// Aparece pasada la cabecera de la ruta y se retira al llegar al pie
 			setShow(pct > 0.3 && pct < 0.9);
 		};
 		onScroll();
@@ -26,8 +30,8 @@ export function StickyContactCTA() {
 
 	return (
 		<aside aria-label={label} className="hidden print:hidden sm:block lg:hidden">
-			<a
-				href="#contact"
+			<Link
+				href={ROUTES.contact}
 				aria-hidden={show ? undefined : true}
 				tabIndex={show ? undefined : -1}
 				className={cn(
@@ -38,7 +42,7 @@ export function StickyContactCTA() {
 				<span aria-hidden="true" className="signal-dot hidden sm:inline-block" />
 				<span aria-hidden="true" className="meta sm:hidden">@</span>
 				<span className="sr-only sm:not-sr-only">{label}</span>
-			</a>
+			</Link>
 		</aside>
 	);
 }

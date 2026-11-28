@@ -15,6 +15,8 @@ type SectionHeadingProps = {
 	title: string;
 	description?: string;
 	aside?: ReactNode;
+	/** `page`: la cabecera abre la ruta y su titular es el h1. */
+	as?: "page" | "section";
 };
 
 /** Hash corto y estable por sección, como el de un commit. */
@@ -25,7 +27,8 @@ function shortHash(seed: string) {
 }
 
 /** Cabecera de sección: columna de metadatos a la izquierda y titular a la derecha, sobre un filete. */
-export function SectionHeading({ sectionId, index, eyebrow, title, description, aside }: SectionHeadingProps) {
+export function SectionHeading({ sectionId, index, eyebrow, title, description, aside, as = "section" }: SectionHeadingProps) {
+	const Title = as === "page" ? "h1" : "h2";
 	const ref = useRef<HTMLElement>(null);
 	// Cada cabecera entra como un capítulo: el filete se traza con el scroll y titular y metadatos llegan a ritmos distintos
 	const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 35%"] });
@@ -53,9 +56,9 @@ export function SectionHeading({ sectionId, index, eyebrow, title, description, 
 					<CopyLinkButton sectionId={sectionId} />
 				</motion.div>
 				<motion.div style={{ y: titleY }} className="scroll-linked col-span-4 md:col-span-6 lg:col-span-9">
-					<h2 className="section-title font-display text-[clamp(2.75rem,7vw,6rem)] leading-[0.92]">
+					<Title className="section-title font-display text-[clamp(2.75rem,7vw,6rem)] leading-[0.92]">
 						<RevealText text={title} />
-					</h2>
+					</Title>
 					{description || aside ? (
 						<motion.div
 							{...scrollRevealConfig}

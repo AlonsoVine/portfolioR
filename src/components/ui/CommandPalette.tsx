@@ -1,9 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useLanguage } from "@/i18n";
-import { CONTACT_EMAIL } from "@/data/portfolio";
+import { CONTACT_EMAIL, ROUTES } from "@/data/portfolio";
 import { EASE_OUT_EXPO, cn, withBasePath } from "@/lib/utils";
 import {
 	OPEN_PALETTE_EVENT,
@@ -11,6 +12,7 @@ import {
 	downloadFile,
 	goToSection,
 	isTypingTarget,
+	prefersReducedMotion,
 	readTheme,
 	toggleRetro,
 	toggleTheme,
@@ -48,6 +50,7 @@ export function CommandPalette() {
 	const { dict, lang, setLang } = useLanguage();
 	const { palette } = dict.ui;
 	const reduce = useReducedMotion();
+	const router = useRouter();
 	const [open, setOpen] = useState(false);
 	const [query, setQuery] = useState("");
 	const [active, setActive] = useState(0);
@@ -99,11 +102,16 @@ export function CommandPalette() {
 			group: "nav" as const,
 			label: link.label,
 			hint: String(i).padStart(2, "0"),
-			run: () => goToSection(link.href.replace("#", "")),
+			run: () => router.push(link.href),
 		}));
 		const nextMode = typeof document !== "undefined" && readTheme() === "dark" ? dict.ui.theme.light : dict.ui.theme.dark;
 		const actions: Command[] = [
 			{ id: "terminal", group: "actions", label: palette.actions.terminal, hint: "$", run: () => {
+				// La terminal vive en «Sobre mí»: desde otra ruta se navega a su ancla
+				if (!document.getElementById("terminal")) {
+					router.push(`${ROUTES.about}#terminal`);
+					return;
+				}
 				goToSection("terminal");
 				window.setTimeout(() => document.getElementById("terminal-input")?.focus({ preventScroll: true }), 450);
 			} },
@@ -116,7 +124,7 @@ export function CommandPalette() {
 			{ id: "cv", group: "actions", label: palette.actions.cv, hint: "PDF", run: () => downloadFile(withBasePath(dict.hero.ctas.secondary.href)) },
 			{ id: "print", group: "actions", label: palette.actions.print, run: () => window.setTimeout(() => window.print(), 200) },
 			{ id: "retro", group: "actions", label: palette.actions.retro, hint: "↑↑↓↓←→←→BA", run: toggleRetro },
-			{ id: "top", group: "actions", label: palette.actions.top, run: () => goToSection("hero") },
+			{ id: "top", group: "actions", label: palette.actions.top, run: () => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" }) },
 		];
 		const links: Command[] = dict.socialLinks.map((social) => ({
 			id: `link-${social.href}`,
@@ -130,7 +138,7 @@ export function CommandPalette() {
 		return [...nav, ...actions, ...links];
 		// `open` refresca la etiqueta del tema cada vez que se abre
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [dict, lang, setLang, palette, open]);
+	}, [dict, lang, setLang, palette, open, router]);
 
 	const visible = useMemo(() => (query ? commands.filter((c) => matches(c.label, query)) : commands), [commands, query]);
 	const safeActive = Math.min(active, Math.max(visible.length - 1, 0));

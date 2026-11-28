@@ -36,7 +36,7 @@ function getClickEvent(anchor: HTMLAnchorElement): {
     };
   }
 
-  if (href.startsWith("#contact")) {
+  if (normalizedHref.includes("/contacto")) {
     return {
       name: "contact_click",
       params: linkText ? { link_text: linkText } : {},

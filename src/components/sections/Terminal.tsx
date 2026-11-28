@@ -1,11 +1,12 @@
 "use client";
 
 import { useInView, useReducedMotion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { useLanguage } from "@/i18n";
-import { CONTACT_EMAIL } from "@/data/portfolio";
+import { CONTACT_EMAIL, ROUTES } from "@/data/portfolio";
 import { cn, withBasePath } from "@/lib/utils";
-import { downloadFile, goToSection, toggleRetro, toggleTheme } from "@/lib/siteActions";
+import { downloadFile, toggleRetro, toggleTheme } from "@/lib/siteActions";
 import { SectionShell } from "../shared/SectionShell";
 import { RuleDraw } from "../shared/RuleDraw";
 import { ScrambleText } from "../shared/ScrambleText";
@@ -50,6 +51,7 @@ export function Terminal() {
 	const { dict, lang, setLang } = useLanguage();
 	const t = dict.ui.terminal;
 	const reduce = useReducedMotion();
+	const router = useRouter();
 	const shellRef = useRef<HTMLDivElement>(null);
 	const scrollRef = useRef<HTMLDivElement>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
@@ -64,8 +66,8 @@ export function Terminal() {
 	const sections = useMemo(
 		() =>
 			dict.nav.links
-				.filter((l) => l.href !== "#hero")
-				.map((l) => ({ id: l.href.replace("#", ""), name: strip(l.label).replace(/\s+/g, "-") })),
+				.filter((l) => l.href !== ROUTES.home)
+				.map((l) => ({ id: l.href, name: strip(l.label).replace(/\s+/g, "-") })),
 		[dict.nav.links],
 	);
 
@@ -120,13 +122,13 @@ export function Terminal() {
 					);
 					break;
 				case "cd": {
-					const target = sections.find((s) => s.name.startsWith(arg) && arg) ?? (arg === "~" || arg === "" ? { id: "hero", name: "~" } : undefined);
+					const target = sections.find((s) => s.name.startsWith(arg) && arg) ?? (arg === "~" || arg === "" ? { id: ROUTES.home, name: "~" } : undefined);
 					if (!target) {
 						push("error", t.noSection.replace("{list}", sections.map((s) => s.name).join(" · ")));
 						break;
 					}
 					push("accent", t.moved.replace("{section}", target.name));
-					goToSection(target.id);
+					router.push(target.id);
 					break;
 				}
 				case "git":
@@ -251,7 +253,7 @@ export function Terminal() {
 					push("error", t.notFound.replace("{cmd}", head));
 			}
 		},
-		[dict, lang, push, sections, setLang, t],
+		[dict, lang, push, router, sections, setLang, t],
 	);
 
 	// Arranque: escribe `whoami` letra a letra la primera vez que la terminal entra en pantalla

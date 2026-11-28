@@ -68,15 +68,44 @@ export type Education = {
   image?: string;
 };
 
+export const ROUTES = {
+  home: "/",
+  offer: "/servicios/",
+  projects: "/proyectos/",
+  about: "/sobre-mi/",
+  contact: "/contacto/",
+} as const;
+
 export const navLinks: NavLink[] = [
-  { label: "Inicio", href: "#hero" },
-  { label: "Sobre m\u00ed", href: "#about" },
-  { label: "Experiencia", href: "#experience" },
-  { label: "Proyectos", href: "#projects" },
-  { label: "Herramientas", href: "#skills" },
-  { label: "Formaci\u00f3n", href: "#education" },
-  { label: "Contacto", href: "#contact" },
+  { label: "Inicio", href: ROUTES.home },
+  { label: "Servicios", href: ROUTES.offer },
+  { label: "Proyectos", href: ROUTES.projects },
+  { label: "Sobre m\u00ed", href: ROUTES.about },
+  { label: "Contacto", href: ROUTES.contact },
 ];
+
+/** Secciones con ancla dentro de cada ruta, con el número que muestran su cabecera y el índice marginal. */
+export const PAGE_SECTIONS = {
+  home: [
+    { id: "hero", index: "00" },
+    { id: "doors", index: "00.1" },
+    { id: "home-offer", index: "00.2" },
+    { id: "home-work", index: "00.3" },
+  ],
+  offer: [
+    { id: "products", index: "01.1" },
+    { id: "services", index: "01.2" },
+    { id: "process", index: "01.3" },
+  ],
+  about: [
+    { id: "about", index: "03" },
+    { id: "experience", index: "03.1" },
+    { id: "skills", index: "03.2" },
+    { id: "education", index: "03.3" },
+    { id: "terminal", index: "03.4" },
+  ],
+  contact: [{ id: "contact", index: "04" }],
+};
 
 export const heroContent = {
   title: "Alonso Vi\u00f1\u00e9",
@@ -87,18 +116,18 @@ export const heroContent = {
     "Creo en software simple, decisiones explicables y entregas que no rompen la confianza.",
   image: {
     front: {
-      src: "/images/retrato-recorte.webp",
+      src: "/images/retrato-hero.webp",
       alt: "Retrato de Alonso Vi\u00f1\u00e9",
     },
   },
   ctas: {
-    primary: { label: "Ver proyectos", href: "#projects" },
+    primary: { label: "Qu\u00e9 ofrezco", href: ROUTES.offer },
     secondary: {
       label: "Descargar CV",
       href: "/assets/cv/Alonso Vi\u00f1\u00e9 CV_Espa\u00f1ol.pdf",
       download: true,
     },
-    tertiary: { label: "Escribirme", href: "#contact" },
+    tertiary: { label: "Escribirme", href: ROUTES.contact },
   },
 };
 
@@ -130,7 +159,7 @@ export const aboutContent = {
   ],
   cta: {
     label: "Escribirme",
-    href: "#contact",
+    href: ROUTES.contact,
   },
 };
 

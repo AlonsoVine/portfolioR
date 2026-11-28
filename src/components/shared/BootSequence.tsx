@@ -19,7 +19,7 @@ export function BootSequence() {
 	const { dict } = useLanguage();
 	const t = dict.ui.boot;
 	const [firstName, ...rest] = dict.hero.title.split(/\s+/);
-	const sections = dict.nav.links.filter((l) => l.href !== "#hero").map((l) => l.label);
+	const sections = dict.nav.links.filter((l) => l.href !== "/").map((l) => l.label);
 	const [phase, setPhase] = useState<"run" | "out" | "done">("run");
 	const [progress, setProgress] = useState(0);
 	const startRef = useRef(0);

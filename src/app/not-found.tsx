@@ -5,7 +5,7 @@ import { en } from "@/i18n/locales/en";
 // Sin proveedor de idioma en esta ruta: se muestran los dos textos.
 export default function NotFound() {
 	return (
-		<main className="page flex min-h-screen flex-col justify-center py-24">
+		<div className="page flex min-h-screen flex-col justify-center py-24">
 			<p className="meta text-subtle">404</p>
 			<div aria-hidden="true" className="mt-4 h-px bg-rule-strong" />
 			<h1 className="mt-8 font-display text-[clamp(3.5rem,12vw,9rem)] leading-[0.85] tracking-[-0.03em] text-ink">
@@ -21,6 +21,6 @@ export default function NotFound() {
 					{es.ui.notFound.back}
 				</Link>
 			</p>
-		</main>
+		</div>
 	);
 }

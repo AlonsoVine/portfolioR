@@ -14,15 +14,35 @@ export const es = {
   lang: "es",
   nav: {
     links: navLinks,
+    next: "Siguiente parada",
+    sections: {
+      hero: "Inicio",
+      doors: "Por dónde empezar",
+      "home-offer": "Qué ofrezco",
+      "home-work": "Trabajo reciente",
+      contact: "Contacto",
+      products: "Productos",
+      services: "Servicios",
+      process: "Cómo trabajo",
+      "projects-personal": "Personales",
+      "projects-professional": "Profesionales",
+      about: "Perfil",
+      experience: "Experiencia",
+      skills: "Herramientas",
+      education: "Formación",
+      terminal: "Consola",
+    } as Record<string, string>,
   },
   hero: heroContent,
   about: {
     ...aboutContent,
     eyebrow: "Perfil",
+    photoCaption: "Foto · 2022",
+    photoCaptionNow: "Actual",
     pullQuote: "Me gusta que las cosas funcionen, y aún más saber por qué funcionan.",
     title: "Multidisciplinar por elección",
     description:
-      "Desarrollo full stack y DevOps desde 2021, siempre en Madrid.",
+      "Desarrollo full stack y DevOps desde 2021.",
   },
   skills: {
     packages: "{n} paquetes",
@@ -120,6 +140,99 @@ export const es = {
     title: "Formación y certificaciones",
     description: "Cursos universitarios, bootcamp y certificaciones. Cada entrada abre su certificado.",
     items: education,
+  },
+  home: {
+    doors: {
+      eyebrow: "Por dónde empezar",
+      client: {
+        tag: "Para clientes",
+        title: "Trabaja conmigo",
+        body: "Productos que ya funcionan y servicios a medida: automatización con IA, webs y despliegues.",
+        cta: "Ver qué ofrezco",
+      },
+      recruiter: {
+        tag: "Para equipos y recruiters",
+        title: "Mi trayectoria",
+        body: "Experiencia desde 2021, stack, formación y el CV en PDF.",
+        cta: "Ver trayectoria",
+      },
+    },
+    offer: { eyebrow: "Qué ofrezco", title: "En qué puedo ayudarte", more: "Ver productos y servicios" },
+    work: { eyebrow: "Selección", title: "Trabajo reciente", more: "Todos los proyectos" },
+  },
+  offer: {
+    eyebrow: "Qué ofrezco",
+    title: "Productos y servicios",
+    description: "Sistemas que ya uso y puedo montarte, y trabajo a medida cuando lo tuyo no cabe en una caja.",
+    kinds: { product: "Producto", service: "Servicio" },
+    interest: "Me interesa",
+    proof: "Verlo en proyectos",
+    products: {
+      label: "Productos",
+      description: "Sistemas ya montados que adapto a tu caso. Alcance cerrado y puesta en marcha rápida.",
+      items: [
+        {
+          id: "marketing",
+          title: "Equipo de marketing automatizado",
+          status: "En desarrollo",
+          summary:
+            "Un equipo de agentes de IA que planifica, redacta y prepara el contenido de tu negocio. Tú revisas y apruebas.",
+          points: ["Calendario editorial y borradores", "Ajustado a tu tono y a tus canales", "Nada se publica sin tu visto bueno"],
+        },
+        {
+          id: "brian",
+          title: "Tu propio Brian",
+          status: "En uso propio",
+          summary:
+            "Un segundo cerebro con asistente: apuntas, preguntas y te devuelve resúmenes diarios, pendientes y lo que dejaste a medias.",
+          points: ["Notas, pendientes y listas en un solo sitio", "Resumen diario de cómo vas", "Montado a tu medida: tus temas y tus rutinas"],
+        },
+      ],
+    },
+    services: {
+      label: "Servicios",
+      description: "Trabajo a medida, de la primera conversación a la entrega.",
+      items: [
+        {
+          id: "web",
+          title: "Webs a medida",
+          summary: "Del diseño a la publicación: webs rápidas, en varios idiomas si hace falta y fáciles de mantener.",
+          points: ["Diseño y desarrollo", "SEO técnico y rendimiento", "Dominio y despliegue"],
+          proof: true,
+        },
+        {
+          id: "automation",
+          title: "Automatización con agentes de IA",
+          summary: "Localizo lo repetitivo de tu día a día y lo convierto en un flujo que se ejecuta solo, con supervisión donde importa.",
+          points: ["Análisis del proceso", "Agentes y flujos a medida", "Revisión humana en los pasos clave"],
+          proof: false,
+        },
+        {
+          id: "devops",
+          title: "CI/CD y despliegues",
+          summary: "Pipelines, entornos y despliegues reproducibles: lo que hago a diario como DevOps Engineer.",
+          points: ["Pipelines de build y test", "Despliegue automatizado", "Documentación del ciclo"],
+          proof: false,
+        },
+        {
+          id: "advice",
+          title: "Acompañamiento técnico",
+          summary: "Revisión de un proyecto, elección de stack o formación práctica en desarrollo asistido por IA.",
+          points: ["Revisión de código y arquitectura", "Elección de stack", "Sesiones prácticas con tu equipo"],
+          proof: false,
+        },
+      ],
+    },
+    process: {
+      label: "Cómo trabajo",
+      description: "Cuatro pasos, sin sorpresas.",
+      steps: [
+        { title: "Conversación", body: "Me cuentas el problema. Si no soy la persona adecuada, te lo digo." },
+        { title: "Propuesta", body: "Alcance, plazos y precio, por escrito." },
+        { title: "Construcción", body: "Entregas cortas que puedes ver y probar." },
+        { title: "Entrega", body: "Documentado y en tus manos, con apoyo en el arranque." },
+      ],
+    },
   },
   contact: {
     eyebrow: "Contacto",
