@@ -10,24 +10,27 @@ const NOISE = "01{}[]<>/=+*#";
 const DECODE_MS = 1300;
 const HOLD_MS = 450;
 const FADE_MS = 900;
-const LENS = 0.19;
+/** Radio del rasgado respecto al ancho del retrato: fino, como la punta del cursor. */
+const SCRATCH = 0.022;
+const SCRATCH_HOLD_MS = 110;
+const SCRATCH_HEAL_MS = 420;
 /** Fracción inferior de la foto que se queda en código; el CSS funde la imagen en la misma franja. */
 const BASE = 0.24;
 
-type Cell = { x: number; y: number; ch: string; at: number; base: number; accent: boolean };
-type Scene = { cells: Cell[]; box: DOMRect; color: string; accent: string };
+type Cell = { x: number; y: number; ch: string; at: number; base: number; accent: boolean; hit: number; edge: number };
+type Scene = { cells: Cell[]; box: DOMRect; color: string; accent: string; paper: string; cw: number; chh: number };
 
 /**
  * Intro del retrato: la foto se «compila» primero como texto monoespaciado (densidad de glifos según la luminancia)
  * y después se funde con la imagen real, salvo la base del cuerpo, que se queda en código y se deshace hacia abajo.
- * Con un puntero fino, el mismo texto queda además como lente que sigue al cursor.
+ * Con un puntero fino, pasar el cursor rasga la foto: por donde pasa la punta queda a la vista el texto que la compone,
+ * y el rasgado se cierra solo al poco.
  */
 export function AsciiPortrait({ src, className }: { src: string; className?: string }) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const reduce = useReducedMotion();
 	const [done, setDone] = useState(false);
 	const [running, setRunning] = useState(false);
-	const [lens, setLens] = useState(false);
 	const [hasBase, setHasBase] = useState(false);
 
 	useEffect(() => {
@@ -37,7 +40,8 @@ export function AsciiPortrait({ src, className }: { src: string; className?: str
 		if (!canvas || !ctx || !figure) return;
 
 		let raf = 0;
-		let lensRaf = 0;
+		let scratchRaf = 0;
+		let torn: Cell[] = [];
 		let cancelled = false;
 		let introDone = false;
 		let scene: Scene | null = null;
@@ -95,7 +99,6 @@ export function AsciiPortrait({ src, className }: { src: string; className?: str
 					const lum = Math.pow((lumAt(k) - lo) / span, 0.8);
 					const level = light ? 1 - lum : lum;
 					const ch = RAMP[Math.min(RAMP.length - 1, Math.floor(level * RAMP.length))];
-					if (ch === " ") continue;
 					// Se resuelve de abajo arriba con algo de ruido, como una salida que va llegando
 					const at = (1 - r / rows) * 0.7 * DECODE_MS + Math.random() * 0.3 * DECODE_MS;
 					// En la base, cada glifo pesa como su tono: la chaqueta queda tenue y escasa, la camisa y las manos brillan.
@@ -108,6 +111,9 @@ export function AsciiPortrait({ src, className }: { src: string; className?: str
 						at,
 						base: kept ? (0.15 + 0.85 * level) * (0.4 + 0.6 * Math.min(1, t / 0.4)) : 0,
 						accent: kept && Math.random() < 0.05,
+						hit: 0,
+						// Borde irregular: cada celda cede a una distancia algo distinta
+						edge: 0.55 + Math.random() * 0.9,
 					});
 				}
 			}
@@ -117,7 +123,8 @@ export function AsciiPortrait({ src, className }: { src: string; className?: str
 			const mono = styles.getPropertyValue("--font-plex-mono").trim();
 			ctx.font = `${cell}px ${mono || "ui-monospace"}, monospace`;
 			ctx.textBaseline = "top";
-			return { cells, box, color, accent };
+			const paper = styles.getPropertyValue("--background").trim() || "#121211";
+			return { cells, box, color, accent, paper, cw: cell * 0.62, chh: cell };
 		};
 
 		/** Pinta la base fija y, con `rest` > 0, el resto del retrato con esa opacidad (para el fundido tras la intro). */
@@ -175,55 +182,71 @@ export function AsciiPortrait({ src, className }: { src: string; className?: str
 			raf = requestAnimationFrame(frame);
 		};
 
-		const drawLens = () => {
+		// Cada celda rasgada tapa su trozo de foto con el color del papel y pinta encima su glifo; al curarse, vuelve la foto
+		const drawScratch = (now: number) => {
 			drawBase();
-			if (!scene || !pointer.on) return;
-			const { box, cells, color, accent } = scene;
-			const R = box.width * LENS;
-			const R2 = R * R;
-			for (const cell of cells) {
-				if (cell.base) continue;
-				const dx = cell.x - pointer.x;
-				const dy = cell.y - pointer.y;
-				const d2 = dx * dx + dy * dy;
-				if (d2 > R2) continue;
-				const edge = 1 - Math.sqrt(d2) / R;
-				// Densidad que se deshace hacia el borde, y el ruido verde solo en el anillo exterior
-				if (edge < 0.35 && Math.random() > edge / 0.35) continue;
-				ctx.globalAlpha = Math.min(1, edge * 1.8);
-				const glitch = edge < 0.3 && Math.random() < 0.12;
-				ctx.fillStyle = glitch ? accent : color;
-				ctx.fillText(glitch ? NOISE[(Math.random() * NOISE.length) | 0] : cell.ch, cell.x, cell.y);
+			if (!scene) return;
+			const { color, accent, paper, cw, chh } = scene;
+			torn = torn.filter((cell) => now - cell.hit < SCRATCH_HOLD_MS + SCRATCH_HEAL_MS);
+			for (const cell of torn) {
+				const age = now - cell.hit;
+				const heat = age < SCRATCH_HOLD_MS ? 1 : 1 - (age - SCRATCH_HOLD_MS) / SCRATCH_HEAL_MS;
+				ctx.globalAlpha = Math.min(1, heat * 1.5);
+				ctx.fillStyle = paper;
+				ctx.fillRect(cell.x - 0.5, cell.y - 0.5, cw + 1, chh + 1);
+				// Recién rasgado el glifo aún baila; luego se asienta en el suyo
+				const fresh = age < 90 && Math.random() < 0.5;
+				ctx.fillStyle = fresh ? accent : color;
+				ctx.fillText(fresh ? NOISE[(Math.random() * NOISE.length) | 0] : cell.ch, cell.x, cell.y);
 			}
 			ctx.globalAlpha = 1;
-			lensRaf = requestAnimationFrame(drawLens);
+			scratchRaf = torn.length ? requestAnimationFrame(drawScratch) : 0;
+		};
+
+		/** Marca como rasgadas las celdas a menos de un radio del tramo que acaba de recorrer el cursor. */
+		const tear = (x0: number, y0: number, x1: number, y1: number) => {
+			if (!scene) return;
+			const R = scene.box.width * SCRATCH;
+			const dx = x1 - x0;
+			const dy = y1 - y0;
+			const len2 = dx * dx + dy * dy;
+			const now = performance.now();
+			for (const cell of scene.cells) {
+				if (cell.base) continue;
+				const px = cell.x - x0;
+				const py = cell.y - y0;
+				const t = len2 ? Math.max(0, Math.min(1, (px * dx + py * dy) / len2)) : 0;
+				const ex = px - dx * t;
+				const ey = py - dy * t;
+				const reach = R * cell.edge;
+				if (ex * ex + ey * ey > reach * reach) continue;
+				if (!cell.hit || now - cell.hit >= SCRATCH_HOLD_MS + SCRATCH_HEAL_MS) torn.push(cell);
+				cell.hit = now;
+			}
+			if (!scratchRaf && torn.length) scratchRaf = requestAnimationFrame(drawScratch);
 		};
 
 		const rebuild = () => {
 			if (!introDone) return;
 			scene = build();
-			if (!pointer.on) drawBase();
+			torn = [];
+			drawBase();
 		};
 
 		const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
 		const onMove = (event: PointerEvent) => {
 			if (reduce || !introDone || !fine.matches) return;
 			const rect = canvas.getBoundingClientRect();
-			pointer.x = event.clientX - rect.left;
-			pointer.y = event.clientY - rect.top;
-			figure.style.setProperty("--lx", `${pointer.x}px`);
-			figure.style.setProperty("--ly", `${pointer.y}px`);
-			figure.style.setProperty("--lr", `${rect.width * LENS}px`);
-			if (!pointer.on) {
-				pointer.on = true;
-				setLens(true);
-				cancelAnimationFrame(lensRaf);
-				lensRaf = requestAnimationFrame(drawLens);
-			}
+			const x = event.clientX - rect.left;
+			const y = event.clientY - rect.top;
+			// Al entrar no hay tramo previo: el rasgado empieza en el punto de entrada
+			tear(pointer.on ? pointer.x : x, pointer.on ? pointer.y : y, x, y);
+			pointer.x = x;
+			pointer.y = y;
+			pointer.on = true;
 		};
 		const onLeave = () => {
 			pointer.on = false;
-			setLens(false);
 		};
 
 		const onTheme = () => {
@@ -237,7 +260,7 @@ export function AsciiPortrait({ src, className }: { src: string; className?: str
 		const start = () => {
 			resize.observe(canvas);
 			if (reduce) {
-				// Sin animación: la base aparece ya resuelta y no hay lente
+				// Sin animación: la base aparece ya resuelta y no hay rasgado
 				scene = build();
 				settle();
 				return;
@@ -254,7 +277,7 @@ export function AsciiPortrait({ src, className }: { src: string; className?: str
 			stopWaiting();
 			resize.disconnect();
 			cancelAnimationFrame(raf);
-			cancelAnimationFrame(lensRaf);
+			cancelAnimationFrame(scratchRaf);
 			timers.forEach((id) => window.clearTimeout(id));
 			window.removeEventListener(THEME_EVENT, onTheme);
 			figure.removeEventListener("pointermove", onMove);
@@ -270,7 +293,6 @@ export function AsciiPortrait({ src, className }: { src: string; className?: str
 				"ascii-portrait pointer-events-none absolute inset-0 h-full w-full",
 				running && "is-running",
 				done && "is-done",
-				lens && "is-lens",
 				hasBase && "has-base",
 				className,
 			)}

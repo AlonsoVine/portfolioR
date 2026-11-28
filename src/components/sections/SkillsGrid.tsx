@@ -102,7 +102,7 @@ export function SkillsGrid() {
 		<SectionShell id="skills" className="pt-16 pb-24 lg:pt-24 lg:pb-28">
 			<SectionHeading
 				sectionId="skills"
-				index="04"
+				index="03.2"
 				eyebrow={dict.skills.eyebrow}
 				title={dict.skills.title}
 				description={dict.skills.description}

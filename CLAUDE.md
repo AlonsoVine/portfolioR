@@ -4,7 +4,7 @@
 
 ## TL;DR del proyecto
 
-Portfolio personal de Alonso Viñé. **Next.js 16 (App Router) + React 19 + TS 5 + Tailwind 4**, exportado como sitio estático (`output: "export"`) y servido en Cloudflare Workers en `https://alonsovine.com` (raíz, sin subpath; ver ADR-0007). Despliegue por GitHub Actions cuando un commit en `main` empieza por `deploy:`.
+Portfolio personal de Alonso Viñé. **Next.js 16 (App Router) + React 19 + TS 5 + Tailwind 4**, exportado como sitio estático (`output: "export"`) y servido en Cloudflare Workers en `https://alonsovine.com` (raíz, sin subpath; ver ADR-0007). Cinco rutas: `/`, `/servicios/`, `/proyectos/`, `/sobre-mi/`, `/contacto/` (ver ADR-0008). Despliegue por GitHub Actions cuando un commit en `main` empieza por `deploy:`.
 
 ## Comandos
 
@@ -21,13 +21,13 @@ Si en `npm run dev` un cambio de `globals.css` no aparece, reinicia el servidor:
 
 ## Mapa de carpetas (lo que más toca)
 
-- `src/app/` — `layout.tsx`, `page.tsx`, `globals.css` (tokens de tema en CSS vars).
-- `src/components/sections/` — Hero, About, ExperienceTimeline, ProjectsGrid, SkillsGrid, Education, Terminal, Contact (en ese orden en `page.tsx`).
+- `src/app/` — `layout.tsx` (cabecera, pie, índice lateral y fondo), `template.tsx` (entrada de cada ruta), una carpeta por ruta, `globals.css` (tokens de tema en CSS vars).
+- `src/components/sections/` — Hero y HomeDoors (portada), Offer (servicios), ProjectsGrid (proyectos), About, ExperienceTimeline, SkillsGrid, Education y Terminal (sobre mí), Contact.
 - `src/components/shared/` — BootSequence (arranque), AsciiPortrait (retrato y lente), SectionHeading, ScrambleText, RollingIndex, HeroStatus.
 - `src/components/layout/` — Header, Footer.
-- `src/components/ui/` — escaparates de proyecto (PrensaRecord, LibertyChart, RenamerShowcase), SectionIndex, CommandPalette, ThemeToggle, LanguageToggle.
+- `src/components/ui/` — escaparates de proyecto (PrensaRecord, LibertyChart, RenamerShowcase), SectionIndex, GroupSwitch (selector y barra fija de la ruta), NextStop, CommandPalette, ThemeToggle, LanguageToggle.
 - `src/i18n/` — provider de idioma + diccionarios `es.ts` / `en.ts` (**fuente de verdad del contenido**).
-- `src/data/portfolio.ts` — types compartidos + fallbacks (ver ADR-0004). `src/data/liberty.ts`: serie de ejemplo de Liberty.
+- `src/data/portfolio.ts` — types compartidos + fallbacks (ver ADR-0004), `ROUTES` y `PAGE_SECTIONS`. `src/data/liberty.ts`: serie de ejemplo de Liberty.
 - `src/lib/utils.ts` — helpers (animaciones, `cn`).
 - `src/assets/` y `public/` — imágenes, CV, certificados.
 - `docs/` — toda la documentación viva del proyecto.

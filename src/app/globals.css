@@ -595,6 +595,266 @@ html[data-js] .stack-row:not(.is-in) .pkg {
   }
 }
 
+/* ───────── Cambio de ruta ───────── */
+
+.route-in {
+  animation: route-in 0.9s var(--ease-out-expo) both;
+}
+
+@keyframes route-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Barrido bajo la cabecera: entra en cian, sale en ámbar */
+.route-sweep {
+  position: fixed;
+  inset-inline: 0;
+  top: 3.5rem;
+  z-index: 55;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--accent) 35%, var(--highlight) 65%, transparent);
+  transform-origin: left center;
+  animation: route-sweep 1.5s var(--ease-out-expo) both;
+}
+
+@keyframes route-sweep {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  55% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+html[data-boot] .route-sweep {
+  animation: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-in,
+  .route-sweep {
+    animation: none;
+  }
+
+  .route-sweep {
+    opacity: 0;
+  }
+}
+
+/* Barra de pestañas de la ruta: sale de detrás de la cabecera cuando el titular ya no se ve */
+.subnav {
+  position: fixed;
+  inset-inline: 0;
+  top: 3.5625rem;
+  z-index: 45;
+  background: var(--background);
+  border-bottom: 1px solid var(--border-soft);
+  transform: translate3d(0, -100%, 0);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.5s var(--ease-out-expo), opacity 0.3s ease, visibility 0s linear 0.5s;
+}
+
+.subnav.is-on {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.switch-fill::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.375rem;
+  height: 1px;
+  background: var(--highlight);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+.switch-fill:is(:hover, :focus-visible)::before {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* `backwards` y no `both`: al terminar no queda transform, y los flotantes de dentro siguen anclados a la ventana */
+.tab-in {
+  animation: route-in 0.7s var(--ease-out-expo) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subnav {
+    transition: none;
+  }
+
+  .tab-in {
+    animation: none;
+  }
+}
+
+/* ───────── Puertas de la portada, oferta y siguiente parada ───────── */
+
+.door {
+  --door: var(--accent);
+  position: relative;
+  display: block;
+  height: 100%;
+  padding: 1.25rem 0 2rem;
+  border-top: 1px solid var(--border-strong);
+}
+
+.door-mark {
+  --door: var(--highlight);
+}
+
+.door::before,
+.offer-card::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--door, var(--accent));
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+.door:is(:hover, :focus-visible)::before,
+.offer-card:is(:hover, :focus-within)::before {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.door-index {
+  color: var(--door);
+}
+
+.door h2,
+.offer-title,
+.teaser-row > span:nth-child(2) {
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.door:is(:hover, :focus-visible) h2,
+.offer-row:hover .offer-title,
+.offer-card:hover .offer-title,
+.teaser-row:is(:hover, :focus-visible) > span:nth-child(2) {
+  transform: translate3d(0.5rem, 0, 0);
+}
+
+.door-cta {
+  background: linear-gradient(var(--door), var(--door)) left bottom / 0 1px no-repeat;
+  transition: background-size 0.5s var(--ease-out-expo);
+}
+
+.door:is(:hover, :focus-visible) .door-cta {
+  background-size: 100% 1px;
+}
+
+.door:is(:hover, :focus-visible) .link-arrow,
+.teaser-row:is(:hover, :focus-visible) .link-arrow {
+  transform: translate3d(0.3em, 0, 0);
+  color: var(--door, var(--highlight));
+}
+
+.offer-row {
+  position: relative;
+}
+
+/* Marca lateral que se traza al pasar: ámbar en productos */
+.offer-row::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--page-pad) * -0.5);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--highlight);
+  transform: scaleY(0);
+  transform-origin: center top;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+.offer-row:is(:hover, :focus-within)::before {
+  transform: scaleY(1);
+}
+
+.offer-card {
+  position: relative;
+  border-top: 1px solid var(--border-soft);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--highlight) 55%, transparent);
+  border-radius: 2px;
+  color: var(--highlight);
+}
+
+.status-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 9999px;
+  background: var(--highlight);
+  animation: status-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.process-line {
+  background: linear-gradient(90deg, var(--accent), var(--highlight));
+  opacity: 0.6;
+}
+
+.next-stop-arrow {
+  display: inline-block;
+  font-size: 0.6em;
+  transition: transform 0.7s var(--ease-out-expo), color 0.3s ease;
+}
+
+.next-stop:is(:hover, :focus-visible) .next-stop-arrow {
+  transform: translate3d(0.35em, 0, 0);
+  color: var(--highlight);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot {
+    animation: none;
+  }
+
+  .door h2,
+  .offer-title,
+  .teaser-row > span:nth-child(2),
+  .next-stop-arrow {
+    transition: none;
+  }
+}
+
 /* ───────── Hero ───────── */
 
 .hero-line {
@@ -665,7 +925,7 @@ html[data-boot] .hero-caret {
   }
 }
 
-/* Retrato: siempre en escala de grises; el hover solo abre la lente ASCII */
+/* Retrato: siempre en escala de grises; el rasgado del hover lo pinta el canvas ASCII */
 .portrait {
   position: relative;
 }
@@ -689,14 +949,6 @@ html[data-boot] .hero-caret {
 .portrait:has(.ascii-portrait.has-base) .portrait-mono {
   -webkit-mask-image: var(--base-fade);
   mask-image: var(--base-fade);
-}
-
-/* Lente: el retrato en código bajo el cursor; la foto se abre en ese círculo, sin perder la base */
-.portrait:has(.ascii-portrait.is-lens) .portrait-mono {
-  -webkit-mask-image: radial-gradient(circle var(--lr, 80px) at var(--lx, 50%) var(--ly, 50%), transparent 45%, #000 100%), var(--base-fade);
-  mask-image: radial-gradient(circle var(--lr, 80px) at var(--lx, 50%) var(--ly, 50%), transparent 45%, #000 100%), var(--base-fade);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
 }
 
 /* ───────── Revelados ───────── */
@@ -831,6 +1083,55 @@ article:focus-within .media-frame::after,
 .media-frame:hover::after,
 .media-frame:focus-within::after {
   opacity: 0;
+}
+
+/* Retrato doble de «Sobre mí»: al señalarlo, la foto antigua cede media anchura y la actual entra por la izquierda */
+.duo-past,
+.duo-now,
+.duo-tag-past {
+  transition: transform 0.9s var(--ease-out-expo), left 0.9s var(--ease-out-expo);
+}
+
+.duo-now {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 50%;
+  overflow: hidden;
+  border-right: 1px solid var(--background);
+  transform: translate3d(-101%, 0, 0);
+}
+
+.duo:is(:hover, :focus-within) .duo-past {
+  transform: translate3d(25%, 0, 0);
+}
+
+.duo:is(:hover, :focus-within) .duo-now {
+  transform: none;
+}
+
+.duo-tag {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  /* Dato al margen, no rótulo: blanco muy rebajado sobre la propia foto, igual en los dos temas */
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.65rem;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
+}
+
+/* La etiqueta de 2022 acompaña a su foto hasta la mitad derecha */
+.duo:is(:hover, :focus-within) .duo-tag-past {
+  left: calc(50% + 0.75rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duo-past,
+  .duo-now,
+  .duo-tag-past {
+    transition: none;
+  }
 }
 
 /* Logos de empresa en una sola tinta */

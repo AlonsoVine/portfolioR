@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 type Ribbon = {
@@ -20,6 +21,29 @@ type Ribbon = {
 type Rgb = [number, number, number];
 
 type Target = { tex: WebGLTexture; fbo: WebGLFramebuffer; w: number; h: number };
+
+/** Postura de la cinta en una ruta: diagonal, perspectiva, altura, grosor y punto del recorrido. */
+type Pose = { rise: number; persp: number; shift: number; spread: number; travel: number };
+
+const POSE_KEYS = ["rise", "persp", "shift", "spread", "travel"] as const;
+// Un salto de una parada dura POSE_MS; cada parada de más añade POSE_EXTRA_MS para que la cinta no acelere
+const POSE_MS = 2300;
+const POSE_EXTRA_MS = 250;
+const TRAVEL_STEP = 0.2;
+
+// Cada ruta es una parada a lo largo de la misma hebra: al cambiar, la cinta se desliza hasta la siguiente
+// y recoloca su diagonal y su fuga. La portada conserva la postura original.
+const POSES: Record<string, Pose> = {
+	"/": { rise: 1, persp: 0, shift: 0, spread: 1, travel: 0 },
+	"/servicios": { rise: -0.8, persp: 0.5, shift: 0.02, spread: 1.05, travel: TRAVEL_STEP },
+	"/proyectos": { rise: 0.22, persp: -0.55, shift: -0.2, spread: 0.85, travel: TRAVEL_STEP * 2 },
+	"/sobre-mi": { rise: 1.55, persp: 0.6, shift: 0.04, spread: 0.9, travel: TRAVEL_STEP * 3 },
+	"/contacto": { rise: -0.3, persp: -0.25, shift: 0.3, spread: 1.25, travel: TRAVEL_STEP * 4 },
+};
+
+function poseFor(pathname: string): Pose {
+	return POSES[pathname.replace(/\/+$/, "") || "/"] ?? POSES["/"];
+}
 
 const FRAME_MS = 1000 / 30;
 const STRIDE = 6;
@@ -44,6 +68,11 @@ uniform float u_t;
 uniform float u_lift;
 uniform float u_point;
 uniform float u_weight;
+uniform float u_rise;
+uniform float u_persp;
+uniform float u_shift;
+uniform float u_spread;
+uniform float u_travel;
 uniform vec4 u_ra[3];
 uniform vec4 u_rb[3];
 uniform float u_rc[3];
@@ -53,16 +82,23 @@ void main() {
 	int r = int(a_ribbon + 0.5);
 	vec4 A = u_ra[r];
 	vec4 B = u_rb[r];
-	float raw = fract(a_u + u_time * a_drift) * 1.16 - 0.08;
+	float raw = fract(a_u + u_time * a_drift - u_travel * 0.4) * 1.16 - 0.08;
 	float nx = raw + 0.05 * sin(raw * 3.1 + u_t * 0.01 + B.y);
-	float wave = nx * A.w * TAU + u_t * B.x * TAU + B.y;
-	float ang = nx * B.w * TAU + u_t * u_rc[r] * TAU + B.y;
+	// El recorrido desplaza el dibujo de la onda a lo largo de la hebra: se avanza por ella, no se cambia de cinta
+	float along = nx + u_travel;
+	float wave = along * A.w * TAU + u_t * B.x * TAU + B.y;
+	// La torsión avanza el triple que el dibujo: la cinta gira sobre su eje para recolocarse sin recorrer tanta hebra
+	float ang = (nx + u_travel * 3.0) * B.w * TAU + u_t * u_rc[r] * TAU + B.y;
 	float c = cos(ang);
 	float band = B.z * (0.65 + 0.35 * sin(nx * 2.4 + u_t * 0.02 + B.y));
-	float centre = A.x + u_lift + A.y * (0.5 - raw) + A.z * sin(wave) + A.z * 0.3 * sin(wave * 2.1 + 1.3);
+	float axis = A.x + u_shift + u_lift + A.y * u_rise * (0.5 - raw);
 	float z = a_offset * sin(ang);
 	float ripple = 0.006 * sin(raw * 8.0 + a_ripple + u_t * 0.05) * (0.4 + 0.6 * abs(a_offset));
-	float y = centre + a_offset * band * c + ripple + band * (0.2 * z + 0.5 * z * z) + 0.025 * z * sin(wave * 1.7);
+	float body = A.z * sin(wave) + A.z * 0.3 * sin(wave * 2.1 + 1.3)
+		+ a_offset * band * c + ripple + band * (0.2 * z + 0.5 * z * z) + 0.025 * z * sin(wave * 1.7);
+	// Fuga: un extremo de la cinta se abre y el otro se cierra, como si se alejara
+	float depth = max(0.22, 1.0 + u_persp * (raw - 0.5) * 2.0) * u_spread;
+	float y = axis + body * depth;
 	float edge = min(1.0, min(max(0.0, raw + 0.04) * 3.5, max(0.0, 1.04 - raw) * 3.5));
 	float fold = 1.0 + 1.0 * pow(1.0 - abs(c), 4.0);
 	// Grano negativo = chispa ámbar: solo en la cara de delante, para que se lea nítida
@@ -286,6 +322,11 @@ function createRenderer(gl: WebGL2RenderingContext) {
 			lift: u(particle, "u_lift"),
 			point: u(particle, "u_point"),
 			weight: u(particle, "u_weight"),
+			rise: u(particle, "u_rise"),
+			persp: u(particle, "u_persp"),
+			shift: u(particle, "u_shift"),
+			spread: u(particle, "u_spread"),
+			travel: u(particle, "u_travel"),
 			ra: u(particle, "u_ra"),
 			rb: u(particle, "u_rb"),
 			rc: u(particle, "u_rc"),
@@ -353,6 +394,16 @@ function releaseRenderer(gl: WebGL2RenderingContext, r: Renderer) {
  */
 export function WaveField() {
 	const ref = useRef<HTMLCanvasElement>(null);
+	const pathname = usePathname();
+	const targetRef = useRef<Pose>(POSES["/"]);
+	const moveRef = useRef<((to: Pose) => void) | null>(null);
+
+	// Declarado antes que el efecto del canvas: en el montaje deja la postura inicial lista para él
+	useEffect(() => {
+		const to = poseFor(pathname);
+		targetRef.current = to;
+		moveRef.current?.(to);
+	}, [pathname]);
 
 	useEffect(() => {
 		const canvas = ref.current;
@@ -373,6 +424,12 @@ export function WaveField() {
 		let last = 0;
 		let time = 60;
 		let scroll = window.scrollY;
+		const pose: Pose = { ...targetRef.current };
+		let from: Pose = pose;
+		let to: Pose = pose;
+		let moveStart = -1;
+		let moveMs = POSE_MS;
+		let surge = 0;
 
 		const setup = () => {
 			if (!renderer) return;
@@ -441,7 +498,13 @@ export function WaveField() {
 			gl.uniform1f(pu.t, time + scroll * 0.0006);
 			gl.uniform1f(pu.lift, 0.08 * Math.sin((scroll / cssHeight) * 0.5));
 			gl.uniform1f(pu.point, Math.max(3, 2.5 * dpr));
-			gl.uniform1f(pu.weight, r.weight);
+			// Durante el cambio de ruta la cinta se enciende un poco: se nota que es ella la que viaja
+			gl.uniform1f(pu.weight, r.weight * (1 + 0.18 * surge));
+			gl.uniform1f(pu.rise, pose.rise);
+			gl.uniform1f(pu.persp, pose.persp);
+			gl.uniform1f(pu.shift, pose.shift);
+			gl.uniform1f(pu.spread, pose.spread);
+			gl.uniform1f(pu.travel, pose.travel);
 			gl.bindVertexArray(r.vaos.particle);
 			gl.drawArrays(gl.POINTS, 0, r.count);
 			gl.disable(gl.BLEND);
@@ -496,11 +559,35 @@ export function WaveField() {
 		const loop = (now: number) => {
 			frame = requestAnimationFrame(loop);
 			const elapsed = now - last;
-			if (elapsed < FRAME_MS - 2) return;
-			last = now - (elapsed % FRAME_MS);
-			time += Math.min(0.1, elapsed / 1000);
+			// En reposo basta con 30 fps; durante el viaje se pinta cada frame para que el deslizamiento no dé tirones
+			if (moveStart < 0 && elapsed < FRAME_MS - 2) return;
+			last = moveStart < 0 ? now - (elapsed % FRAME_MS) : now;
+			time +=Math.min(0.1, elapsed / 1000);
 			scroll += (window.scrollY - scroll) * 0.06;
+			if (moveStart >= 0) {
+				const p = Math.min(1, (now - moveStart) / moveMs);
+				// Arranca y frena sin velocidad ni aceleración: ni tirón al salir ni frenazo al llegar
+				const eased = p * p * p * (p * (p * 6 - 15) + 10);
+				for (const key of POSE_KEYS) pose[key] = from[key] + (to[key] - from[key]) * eased;
+				surge = Math.sin(Math.PI * p);
+				if (p >= 1) moveStart = -1;
+			}
 			draw();
+		};
+
+		moveRef.current = (next) => {
+			if (POSE_KEYS.every((key) => next[key] === to[key])) return;
+			to = next;
+			if (reduced.matches || document.hidden) {
+				Object.assign(pose, next);
+				moveStart = -1;
+				surge = 0;
+				draw();
+				return;
+			}
+			from = { ...pose };
+			moveMs = POSE_MS + POSE_EXTRA_MS * Math.max(0, Math.abs(next.travel - pose.travel) / TRAVEL_STEP - 1);
+			moveStart = performance.now();
 		};
 
 		const start = () => {
@@ -571,6 +658,7 @@ export function WaveField() {
 
 		return () => {
 			cancelAnimationFrame(frame);
+			moveRef.current = null;
 			window.clearTimeout(resizeTimer);
 			observer.disconnect();
 			window.removeEventListener("resize", onResize);

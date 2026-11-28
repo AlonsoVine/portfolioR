@@ -1,6 +1,7 @@
 'use client';
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { CurtainReveal } from "../shared/CurtainReveal";
 import { SectionHeading } from "../shared/SectionHeading";
@@ -20,7 +21,8 @@ export function About() {
 		<SectionShell id="about" className="pt-28 pb-28 sm:pt-36 lg:pt-44 lg:pb-40">
 			<SectionHeading
 				sectionId="about"
-				index="01"
+				index="03"
+				as="page"
 				eyebrow={dict.about.eyebrow}
 				title={dict.about.title}
 				description={dict.about.description}
@@ -31,15 +33,27 @@ export function About() {
 					{...scrollRevealConfig}
 					className="print-hide col-span-3 md:col-span-3 lg:col-span-4 lg:row-span-2"
 				>
-					<CurtainReveal className="media-frame aspect-[4/5]">
+					{/* Al señalar la foto, el encuadre se parte: la de 2022 se aparta a la mitad derecha y la actual entra por la izquierda */}
+					<CurtainReveal className="media-frame duo aspect-[4/5]">
 						<Image
 							src={withBasePath("/assets/img/about-img.webp")}
 							alt={dict.ui.a11y.aboutPhotoAlt}
 							width={910}
 							height={910}
 							sizes="(min-width: 1024px) 30vw, (min-width: 768px) 36vw, 75vw"
-							className="h-full w-full object-cover object-[50%_20%]"
+							className="duo-past h-full w-full object-cover object-[50%_20%]"
 						/>
+						<span className="duo-now">
+							<Image
+								src={withBasePath("/assets/img/about-now.webp")}
+								alt=""
+								fill
+								sizes="(min-width: 1024px) 18vw, (min-width: 768px) 22vw, 45vw"
+								className="object-cover object-[50%_30%]"
+							/>
+							<span className="duo-tag meta">{dict.about.photoCaptionNow}</span>
+						</span>
+						<span className="duo-tag duo-tag-past meta">{dict.about.photoCaption}</span>
 					</CurtainReveal>
 				</motion.figure>
 
@@ -83,10 +97,10 @@ export function About() {
 					<ScrollQuote text={dict.about.pullQuote} marks={marks} />
 					{cta ? (
 						<p className="print-hide mt-10 pl-[0.42em] lg:mt-12">
-							<a href={cta.href} className="link-rule text-lg text-ink">
+							<Link href={cta.href} className="link-rule text-lg text-ink">
 								{cta.label}
 								<span aria-hidden="true" className="link-arrow">→</span>
-							</a>
+							</Link>
 						</p>
 					) : null}
 				</div>

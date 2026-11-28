@@ -14,6 +14,10 @@ import { ReadingProgress } from "@/components/ui/ReadingProgress";
 import { WaveField } from "@/components/shared/WaveField";
 import { StickyContactCTA } from "@/components/ui/StickyContactCTA";
 import { CommandPalette } from "@/components/ui/CommandPalette";
+import { ScrollToTopButton } from "@/components/ui/ScrollToTopButton";
+import { SectionIndex } from "@/components/ui/SectionIndex";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 
 const display = Instrument_Serif({
   variable: "--font-display-serif",
@@ -44,7 +48,7 @@ const DESCRIPTION =
   "Alonso Viñé Barrancos, Full Stack Developer en Madrid. Desde 2021 en proyectos para Defensa con Atos, Fervimax (FCC), Inetum y, ahora, Seres como DevOps Engineer. Formación en IA y agentes.";
 const OG_IMAGE = `${SITE_URL}/assets/og-portfolio.png`;
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
-const HERO_AVATAR_PATH = `${BASE_PATH}/images/retrato-recorte.webp`;
+const HERO_AVATAR_PATH = `${BASE_PATH}/images/retrato-hero.webp`;
 
 export const viewport: Viewport = {
   themeColor: [
@@ -170,7 +174,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" data-theme="dark" className={`${display.variable} ${text.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="es" data-theme="dark" data-scroll-behavior="smooth" className={`${display.variable} ${text.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         {/* Google Analytics (GA4) */}
         <Script
@@ -209,7 +213,13 @@ export default function RootLayout({
           <MotionGate>
             <BootSequence />
             <SkipToContent />
-            {children}
+            <div className="relative min-h-screen">
+              <Header />
+              {children}
+              <Footer />
+            </div>
+            <SectionIndex />
+            <ScrollToTopButton />
             <StickyContactCTA />
             <RetroEasterEgg />
             <CommandPalette />

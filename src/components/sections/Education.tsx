@@ -53,7 +53,7 @@ export function Education() {
 		<SectionShell id="education" className="pt-16 pb-20 lg:pt-24 lg:pb-28">
 			<SectionHeading
 				sectionId="education"
-				index="05"
+				index="03.3"
 				eyebrow={heading.eyebrow}
 				title={heading.title}
 				description={heading.description}

@@ -80,7 +80,7 @@ export function ExperienceTimeline() {
 		<SectionShell id="experience" className="pt-24 pb-24 lg:pt-32 lg:pb-32">
 			<SectionHeading
 				sectionId="experience"
-				index="02"
+				index="03.1"
 				eyebrow={heading.eyebrow}
 				title={heading.title}
 				description={heading.description}

@@ -1,14 +1,18 @@
 'use client';
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { SectionHeading } from "../shared/SectionHeading";
 import { SectionShell } from "../shared/SectionShell";
 import { cn, revealWith, scrollRevealConfig } from "@/lib/utils";
 import { useLanguage } from "@/i18n";
-import { CONTACT_EMAIL, type SocialIconId } from "@/data/portfolio";
+import { CONTACT_EMAIL, ROUTES, type SocialIconId } from "@/data/portfolio";
 import { SocialIcon } from "../shared/SocialIcon";
 import { IntentSelect } from "../ui/IntentSelect";
+import { useContactInterest } from "@/lib/contactInterest";
+
+const INTEREST_INTENT = "interest";
 
 type FormState = {
 	name: string;
@@ -70,14 +74,19 @@ export function Contact() {
 	};
 
 	const t = dict.ui.form;
-	const intents = useMemo(
-		() =>
-			(["job", "freelance", "networking", "technical", "other"] as const).map((value) => ({
-				value,
-				label: t.intents[value],
-			})),
-		[t],
+	// Quien llega desde un «Me interesa» encuentra ese producto o servicio ya elegido como motivo
+	const interestId = useContactInterest();
+	const interest = useMemo(
+		() => [...dict.offer.products.items, ...dict.offer.services.items].find((item) => item.id === interestId),
+		[dict.offer, interestId],
 	);
+	const intents = useMemo(() => {
+		const base: Array<{ value: string; label: string }> = (["job", "freelance", "networking", "technical", "other"] as const).map(
+			(value) => ({ value, label: t.intents[value] }),
+		);
+		return interest ? [{ value: INTEREST_INTENT, label: `${dict.offer.interest}: ${interest.title}` }, ...base] : base;
+	}, [t, interest, dict.offer.interest]);
+	const intentValue = form.intent || (interest ? INTEREST_INTENT : "");
 
 	const intentLabelOf = (value: string) =>
 		intents.find((i) => i.value === value)?.label ?? value;
@@ -125,7 +134,7 @@ export function Contact() {
 	const validateAll = (): boolean => {
 		const errors: Partial<Record<FieldName, string>> = {};
 		(["intent", "name", "email", "message"] as const).forEach((field) => {
-			const err = validateField(field, form[field]);
+			const err = validateField(field, field === "intent" ? intentValue : form[field]);
 			if (err) errors[field] = err;
 		});
 		setFieldErrors(errors);
@@ -208,7 +217,7 @@ export function Contact() {
 		setErrorMsg(null);
 		try {
 			const topicLabel = t.topic;
-			const composedMessage = `[${topicLabel}: ${intentLabelOf(form.intent)}]\n\n${form.message.trim()}`;
+			const composedMessage = `[${topicLabel}: ${intentLabelOf(intentValue)}]\n\n${form.message.trim()}`;
 			const { default: emailjs } = await import("@emailjs/browser");
 			await emailjs.send(
 				serviceId,
@@ -266,7 +275,8 @@ export function Contact() {
 		<SectionShell id="contact" className="pt-20 pb-24 lg:pt-28 lg:pb-32">
 			<SectionHeading
 				sectionId="contact"
-				index="06"
+				index="04"
+				as="page"
 				eyebrow={contact.eyebrow}
 				title={contact.title}
 				description={contact.description}
@@ -304,7 +314,7 @@ export function Contact() {
 					</div>
 
 					<div className="mt-10 border-t border-rule pt-5">
-						<h3 className="meta text-subtle">{contact.platforms.title}</h3>
+						<h2 className="meta text-subtle">{contact.platforms.title}</h2>
 						<ul className="mt-2">
 							{platforms.map((platform) => (
 								<li key={platform.label} className="border-b border-rule last:border-b-0">
@@ -336,7 +346,7 @@ export function Contact() {
 					className="print-hide col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7"
 				>
 					<div className="flex items-baseline justify-between gap-4 border-t border-rule-strong pt-5">
-						<h3 className="font-display text-[2rem] leading-none text-ink">{contact.form.title}</h3>
+						<h2 className="font-display text-[2rem] leading-none text-ink">{contact.form.title}</h2>
 						<p className="meta text-right text-subtle">{contact.form.helper}</p>
 					</div>
 
@@ -365,13 +375,13 @@ export function Contact() {
 							<p className="font-display text-[2rem] leading-tight text-ink">{t.successTitle}</p>
 							<p className="mt-3 max-w-[48ch] text-muted">
 								{t.successBefore}
-								<a href="#projects" className="link-rule text-ink">
+								<Link href={ROUTES.projects} className="link-rule text-ink">
 									{t.successProjects}
-								</a>
+								</Link>
 								{t.successMiddle}
-								<a href="#experience" className="link-rule text-ink">
+								<Link href={`${ROUTES.about}#experience`} className="link-rule text-ink">
 									{t.successExperience}
-								</a>
+								</Link>
 								.
 							</p>
 							<button type="button" onClick={resetForm} className="link-rule meta mt-6 text-ink">
@@ -390,7 +400,7 @@ export function Contact() {
 										<IntentSelect
 											id="contact-intent"
 											options={intents}
-											value={form.intent}
+											value={intentValue}
 											onChange={(v) => {
 												setForm((prev) => ({ ...prev, intent: v }));
 												if (submitAttempted) {

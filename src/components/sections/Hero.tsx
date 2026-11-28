@@ -1,6 +1,7 @@
 'use client';
 
 import Image from "next/image";
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import { useLanguage } from "@/i18n";
 import { withBasePath } from "@/lib/utils";
@@ -53,12 +54,12 @@ export function Hero() {
 						<HeroStatus />
 					</div>
 
-					<figure className="portrait print-hide hero-in relative col-span-2 col-start-3 row-start-3 aspect-[1114/1400] w-full self-end md:col-span-3 md:col-start-6 lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1 lg:-mb-px lg:w-[115%] lg:justify-self-end" style={delay(650)}>
+					<figure className="portrait print-hide hero-in relative col-span-2 col-start-3 row-start-3 aspect-square w-full self-end md:col-span-3 md:col-start-6 lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1 lg:-mb-px lg:w-[144%] lg:justify-self-end" style={delay(650)}>
 						<Image
 							src={withBasePath(image.front.src)}
 							alt={image.front.alt}
 							fill
-							sizes="(min-width: 1024px) 24vw, (min-width: 768px) 36vw, 50vw"
+							sizes="(min-width: 1024px) 40vw, (min-width: 768px) 36vw, 50vw"
 							className="portrait-mono object-contain object-bottom"
 							priority
 						/>
@@ -90,11 +91,12 @@ export function Hero() {
 								))}
 							</p>
 
-							<div className="print-hide mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 short:mt-5">
-								<a href={ctas.primary.href} className="btn btn-ink">
+							{/* Por encima del retrato, que ahora invade esta columna: los enlaces tienen que seguir siendo clicables */}
+							<div className="print-hide relative z-10 mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 short:mt-5">
+								<Link href={ctas.primary.href} className="btn btn-ink">
 									{ctas.primary.label}
-									<span aria-hidden="true" className="link-arrow-down">↓</span>
-								</a>
+									<span aria-hidden="true" className="link-arrow">→</span>
+								</Link>
 								<a
 									href={cvHref}
 									className="link-rule text-ink"
@@ -105,9 +107,9 @@ export function Hero() {
 									{ctas.secondary.label}
 									<span className="meta text-subtle">PDF</span>
 								</a>
-								<a href={ctas.tertiary.href} className="link-rule text-ink">
+								<Link href={ctas.tertiary.href} className="link-rule text-ink">
 									{ctas.tertiary.label}
-								</a>
+								</Link>
 							</div>
 							<ul className="print-hide mt-6 flex gap-6 short:mt-4">
 								{socialLinks.map((social) => (

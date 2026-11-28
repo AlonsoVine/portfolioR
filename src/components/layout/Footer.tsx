@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/i18n";
 import { CONTACT_EMAIL } from "@/data/portfolio";
@@ -63,9 +64,9 @@ export function Footer() {
 						<ul className="flex flex-col gap-1">
 							{navLinks.map((link) => (
 								<li key={link.href}>
-									<a href={link.href} className="inline-block py-1 text-muted hover:text-ink">
+									<Link href={link.href} className="inline-block py-1 text-muted hover:text-ink">
 										<ScrambleText text={link.label} trigger="hover" duration={420} />
-									</a>
+									</Link>
 								</li>
 							))}
 						</ul>
