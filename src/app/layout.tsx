@@ -51,10 +51,7 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const HERO_AVATAR_PATH = `${BASE_PATH}/images/retrato-hero.webp`;
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#121211" },
-    { media: "(prefers-color-scheme: light)", color: "#f2f1ed" },
-  ],
+  themeColor: "#121211",
 };
 
 export const metadata: Metadata = {
@@ -160,8 +157,7 @@ const themeScript = `
   } catch (error) {}
   try {
     const stored = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const theme = stored ?? (prefersDark ? 'dark' : 'light');
+    const theme = stored === 'light' ? 'light' : 'dark';
     document.documentElement.dataset.theme = theme;
     window.__theme = theme;
   } catch (error) {
