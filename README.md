@@ -22,14 +22,14 @@ La app queda en `http://localhost:3000`. Si necesitas un base path (ej. para pro
 - `npm run export`: opcion directa de `next export` si la necesitas.
 - `npm run lint`: analisis estatico con ESLint 9 y TypeScript 5.
 
-## Despliegue automatico (Cloudflare Workers)
+## Despliegue automatico (GitHub Pages)
 El sitio se sirve en https://alonsovine.com. El workflow `.github/workflows/deploy.yml`:
 1) Se dispara manualmente (`workflow_dispatch`) o con commits cuyo mensaje empiece por `deploy:` sobre `main`.
 2) Usa Node 22, `npm ci` y `npm run build` sin subpath.
-3) Publica `out/` en Cloudflare Workers con `wrangler deploy` (config en `wrangler.jsonc`).
-4) Deja `alonsovine.github.io/portfolioR` redirigiendo al dominio.
+3) Publica `out/` en GitHub Pages con `actions/deploy-pages`, con `alonsovine.com` como dominio propio. El dominio sigue en Cloudflare con los registros en solo DNS.
+4) GitHub redirige solo `alonsovine.github.io/portfolioR` al dominio.
 
-Para reconstruir con subpath (por ejemplo, volver a GitHub Pages), exporta `BASE_PATH=/portfolioR` antes de `npm run build`. Detalle en `docs/adr/0007-dominio-propio-cloudflare-workers.md`.
+Para reconstruir con subpath, exporta `BASE_PATH=/portfolioR` antes de `npm run build`. Detalle en `docs/adr/0009-hosting-github-pages-por-bloqueos-laliga.md`.
 
 ## Estructura que mas toco
 ```

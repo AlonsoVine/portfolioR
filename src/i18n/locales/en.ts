@@ -610,7 +610,7 @@ export const en = {
     build: { label: "Build", audit: "Audit on PageSpeed" },
     boot: {
       command: "npm run build -- --profile alonso-vine",
-      engine: "Next.js 16 · static export · Cloudflare",
+      engine: "Next.js 16 · static export · GitHub Pages",
       compiling: "compiling sections",
       ready: "ready in",
       skip: "Press any key to skip",
@@ -669,7 +669,7 @@ export const en = {
     pipeline: {
       title: "How this site ships",
       description: "GitHub Actions, on every commit to main that starts with deploy:. The stages are the real workflow's.",
-      steps: ["checkout", "setup node 22", "npm ci", "next build", "wrangler deploy", "redirect pages"],
+      steps: ["checkout", "setup node 22", "npm ci", "next build", "upload artifact", "deploy pages"],
       status: { queued: "queued", running: "running", done: "done" },
       replay: "Replay",
     },

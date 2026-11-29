@@ -4,7 +4,7 @@
 
 ## TL;DR del proyecto
 
-Portfolio personal de Alonso Viñé. **Next.js 16 (App Router) + React 19 + TS 5 + Tailwind 4**, exportado como sitio estático (`output: "export"`) y servido en Cloudflare Workers en `https://alonsovine.com` (raíz, sin subpath; ver ADR-0007). Cinco rutas: `/`, `/servicios/`, `/proyectos/`, `/sobre-mi/`, `/contacto/` (ver ADR-0008). Despliegue por GitHub Actions cuando un commit en `main` empieza por `deploy:`.
+Portfolio personal de Alonso Viñé. **Next.js 16 (App Router) + React 19 + TS 5 + Tailwind 4**, exportado como sitio estático (`output: "export"`) y servido en GitHub Pages en `https://alonsovine.com` (raíz, sin subpath; dominio y DNS en Cloudflare en modo solo DNS; ver ADR-0007 y ADR-0009). Cinco rutas: `/`, `/servicios/`, `/proyectos/`, `/sobre-mi/`, `/contacto/` (ver ADR-0008). Despliegue por GitHub Actions cuando un commit en `main` empieza por `deploy:`.
 
 ## Comandos
 

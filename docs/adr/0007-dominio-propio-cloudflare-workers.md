@@ -1,6 +1,6 @@
 # ADR-0007: Dominio propio y hosting en Cloudflare Workers
 
-- **Estado**: Accepted
+- **Estado**: Superseded by ADR-0009 (hosting; el dominio sigue en Cloudflare)
 - **Fecha**: 2026-11-24
 - **Tags**: despliegue, dominio
 - **Modifica**: ADR-0001 (solo la parte de hosting; el stack sigue igual)
