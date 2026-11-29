@@ -49,6 +49,8 @@ Todos los registros en **nube gris** (DNS only). Con nube naranja las visitas vu
 | A | `@` | `185.199.110.153` |
 | A | `@` | `185.199.111.153` |
 | CNAME | `www` | `alonsovine.github.io` |
+| CNAME | `prensa` | `alonsovine.github.io` (repo `prensa-web`) |
+| CNAME | `liberty` | `alonsovine.github.io` (repo `liberty`) |
 
 ## Rollback
 

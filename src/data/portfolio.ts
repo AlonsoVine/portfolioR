@@ -480,7 +480,7 @@ export const projects: Project[] = [
       "Windows · macOS · Linux",
     ],
     links: {
-      demo: "https://alonsovine.github.io/prensa-web/",
+      demo: "https://prensa.alonsovine.com/",
       code: "https://github.com/AlonsoVine/prensa-web",
     },
   },
@@ -516,7 +516,7 @@ export const projects: Project[] = [
       "Sin telemetría",
     ],
     links: {
-      demo: "https://alonsovine.github.io/liberty/",
+      demo: "https://liberty.alonsovine.com/",
       code: "https://github.com/AlonsoVine/liberty",
     },
   },
