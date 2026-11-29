@@ -1,4 +1,4 @@
-// Sirve el export estático (`out/`) en la raíz, como en Cloudflare; con BASE_PATH lo sirve bajo ese subpath.
+// Sirve el export estático (`out/`) en la raíz, como en producción; con BASE_PATH lo sirve bajo ese subpath.
 // Solo escucha en 127.0.0.1. Uso: npm run serve:out [-- <puerto>]
 import { createServer } from "node:http";
 import { createReadStream, existsSync, statSync } from "node:fs";

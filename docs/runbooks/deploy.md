@@ -1,4 +1,4 @@
-# Runbook: deploy a Cloudflare Workers
+# Runbook: deploy a GitHub Pages
 
 ## Trigger normal
 
@@ -9,8 +9,9 @@ git push origin main
 
 El workflow `.github/workflows/deploy.yml`:
 1. `npm ci` y `npm run build` sin `basePath`, con `NEXT_PUBLIC_SITE_URL=https://alonsovine.com`.
-2. `wrangler deploy` publica `out/` según `wrangler.jsonc` (secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`).
-3. Publica en GitHub Pages una página que redirige `alonsovine.github.io/portfolioR/*` al dominio.
+2. Sube `out/` como artefacto y lo publica en GitHub Pages.
+
+El dominio propio se configura en GitHub → Settings → Pages → Custom domain (`alonsovine.com`), no con un archivo `CNAME`. Con él puesto, `alonsovine.github.io/portfolioR/*` redirige solo al dominio.
 
 ## Trigger manual
 
@@ -37,14 +38,25 @@ Abre `http://127.0.0.1:4400/`.
    - `https://alonsovine.github.io/portfolioR/` redirige al dominio.
 4. DevTools Network: ningún 404.
 
+## DNS (Cloudflare, solo DNS)
+
+Todos los registros en **nube gris** (DNS only). Con nube naranja las visitas vuelven a pasar por IPs de Cloudflare y la web cae en España los días de partido (ver ADR-0009).
+
+| Tipo | Nombre | Valor |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `alonsovine.github.io` |
+
 ## Rollback
 
-Cloudflare → Workers & Pages → `portfolio` → Deployments → elegir el anterior → Rollback.
-
-O revertir el commit y hacer un nuevo `deploy: revert ...`.
+Revertir el commit y hacer un nuevo `deploy: revert ...`, o relanzar a mano (Run workflow) el último run bueno de Actions.
 
 ## Si algo está roto
 
-- **El workflow falla en "Deploy to Cloudflare Workers"**: token sin permiso de Workers o `CLOUDFLARE_ACCOUNT_ID` incorrecto.
+- **La web no carga en España en día de partido**: comprobar en Cloudflare → DNS que los registros siguen en nube gris.
+- **Error de certificado en `alonsovine.com`**: GitHub emite el certificado cuando el DNS ya apunta a Pages; puede tardar hasta una hora. Después, activar «Enforce HTTPS» en Settings → Pages.
 - **Formulario contacto no envía**: secretos EmailJS no inyectados, o `alonsovine.com` no está en los orígenes permitidos de EmailJS.
 - **Página en blanco**: revisar consola; suele ser un client component leyendo `window` en render.
