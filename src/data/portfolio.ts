@@ -531,7 +531,7 @@ export const projects: Project[] = [
     logo: "/images/proyectos/photoDateRenamer/logo_photo_date_renamer.webp",
     tech: ["Navegador", "Metadatos EXIF", "Procesamiento local", "Renombrado por lotes"],
     links: {
-      demo: "https://alonsovine.github.io/PhotoDateRenamer/",
+      demo: "https://photodaterenamer.alonsovine.com/",
       code: "https://github.com/AlonsoVine/PhotoDateRenamer",
     },
   },
@@ -556,7 +556,7 @@ export const projects: Project[] = [
     ],
     tech: ["Angular", "TypeScript", "Tailwind CSS", "LocalStorage", "JSON"],
     links: {
-      demo: "https://alonsovine.github.io/jardin-digital/",
+      demo: "https://jardin-digital.alonsovine.com/",
       code: "https://github.com/AlonsoVine/jardin-digital",
     },
   },
@@ -578,7 +578,7 @@ export const projects: Project[] = [
     ],
     tech: ["JavaScript", "HTML5 Canvas", "Vitest"],
     links: {
-      demo: "https://alonsovine.github.io/spaceInvaders/",
+      demo: "https://spaceinvaders.alonsovine.com/",
       code: "https://github.com/AlonsoVine/spaceInvaders",
     },
   },
@@ -629,7 +629,7 @@ export const professionalProjects: Project[] = [
     note: "Encargo de cliente",
     mascot: "tuner",
     links: {
-      demo: "https://alonsovine.github.io/belen-perez/",
+      demo: "https://belen-perez.alonsovine.com/",
       code: "https://github.com/AlonsoVine/belen-perez",
     },
   },

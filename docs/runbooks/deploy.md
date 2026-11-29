@@ -40,7 +40,7 @@ Abre `http://127.0.0.1:4400/`.
 
 ## DNS (Cloudflare, solo DNS)
 
-Todos los registros en **nube gris** (DNS only). Con nube naranja las visitas vuelven a pasar por IPs de Cloudflare y la web cae en España los días de partido (ver ADR-0009).
+Todos los registros en **nube gris** (DNS only). DNSSEC activado. El dominio está verificado en GitHub → Settings → Pages, así que solo esta cuenta puede publicar Pages en `*.alonsovine.com`. Con nube naranja las visitas vuelven a pasar por IPs de Cloudflare y la web cae en España los días de partido (ver ADR-0009).
 
 | Tipo | Nombre | Valor |
 | --- | --- | --- |
@@ -51,6 +51,13 @@ Todos los registros en **nube gris** (DNS only). Con nube naranja las visitas vu
 | CNAME | `www` | `alonsovine.github.io` |
 | CNAME | `prensa` | `alonsovine.github.io` (repo `prensa-web`) |
 | CNAME | `liberty` | `alonsovine.github.io` (repo `liberty`) |
+| CNAME | `photodaterenamer` | `alonsovine.github.io` (repo `PhotoDateRenamer`) |
+| CNAME | `jardin-digital` | `alonsovine.github.io` (repo `jardin-digital`) |
+| CNAME | `spaceinvaders` | `alonsovine.github.io` (repo `spaceInvaders`) |
+| CNAME | `belen-perez` | `alonsovine.github.io` (repo `belen-perez`) |
+| TXT | `_github-pages-challenge-AlonsoVine` | verificación del dominio en GitHub (no borrar) |
+| TXT | `@` | `v=spf1 -all` (el dominio no envía correo) |
+| TXT | `_dmarc` | `v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s` |
 
 ## Rollback
 
