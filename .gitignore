@@ -44,3 +44,6 @@ next-env.d.ts
 
 # capturas de revisión (no se versionan ni despliegan)
 /capturas/
+
+# imágenes originales sin optimizar (las versiones web viven en public/)
+/originales/

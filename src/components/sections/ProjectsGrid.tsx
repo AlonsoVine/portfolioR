@@ -2,20 +2,23 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { SectionHeading } from "../shared/SectionHeading";
 import { SectionShell } from "../shared/SectionShell";
 import { CurtainReveal } from "../shared/CurtainReveal";
 import { ProjectCarousel } from "../ui/ProjectCarousel";
 import { GroupSwitch } from "../ui/GroupSwitch";
+import { Tuner } from "../ui/Tuner";
 import { PrensaRecord } from "../ui/PrensaRecord";
 import { RenamerShowcase } from "../ui/RenamerShowcase";
 import { LibertyChart, type LibertyCopy } from "../ui/LibertyChart";
 import { cn, EASE_OUT_EXPO, scrollRevealConfig, withBasePath } from "@/lib/utils";
 import { useLanguage } from "@/i18n";
-import { GITHUB_PROJECTS, ROUTES, socialLinks, type Project } from "@/data/portfolio";
-import { prefersReducedMotion } from "@/lib/siteActions";
-import { projectAnchor, setProjectGroup, useProjectGroup, type ProjectGroupId } from "@/lib/useProjectGroup";
+import { GITHUB_PROJECTS, PAGE_SECTIONS, ROUTES, socialLinks, type Project } from "@/data/portfolio";
+import { goToSection } from "@/lib/siteActions";
+import { useActiveSection } from "@/lib/useActiveSection";
+
+const GROUP_IDS = PAGE_SECTIONS.projects.map((s) => s.id);
 
 type Labels = {
 	codeLabel: string;
@@ -27,6 +30,7 @@ type Labels = {
 	logoAlt: string;
 	videoAlt: string;
 	liberty: LibertyCopy;
+	tuner: { note: string };
 	renamer: { window: string; exif: string; fallback: string; summary: string; replay: string };
 	prensa: { coverAlt: string; tagline: string; rec: string; facts: string; discLabel: string; hint: string };
 };
@@ -163,16 +167,15 @@ function ProjectMedia({ project, labels, large, locale }: { project: Project; la
 	);
 }
 
-function ProjectRow({ project, anchor, index, total, counterLabel, labels, locale }: { project: Project; anchor: string; index: number; total: number; counterLabel: string; labels: Labels; locale: string }) {
+function ProjectRow({ project, index, total, counterLabel, labels, locale }: { project: Project; index: number; total: number; counterLabel: string; labels: Labels; locale: string }) {
 	const large = Boolean(project.spotlight);
 	// Las dos piezas principales alternan el lado de la imagen; el resto va en una retícula más estrecha.
 	const mediaFirst = large ? index % 2 === 1 : false;
 
 	return (
 		<motion.article
-			id={anchor}
 			{...scrollRevealConfig}
-			className={cn("print-row grid-page relative scroll-mt-28 gap-y-8 border-t border-rule", large ? "py-12 lg:py-16" : "py-10 lg:py-12")}
+			className={cn("print-row grid-page relative gap-y-8 border-t border-rule", large ? "py-12 lg:py-16" : "py-10 lg:py-12")}
 		>
 			{project.mascot === "cat" ? <PerchedCat /> : null}
 			<div
@@ -196,6 +199,7 @@ function ProjectRow({ project, anchor, index, total, counterLabel, labels, local
 				<h3 className={cn("font-display leading-[0.95] text-ink break-words", large ? "text-[clamp(2.5rem,4.4vw,4.25rem)]" : "text-[clamp(2.1rem,3.4vw,3rem)]")}>
 					{project.title}
 				</h3>
+				{project.mascot === "tuner" ? <Tuner note={labels.tuner.note} /> : null}
 				<p className="print-compact-text max-w-[52ch] text-[1.0625rem] leading-relaxed text-muted">{project.description}</p>
 				<p className="print-compact-text font-mono text-[0.8rem] leading-relaxed text-subtle">{project.tech.join(" · ")}</p>
 				<ProjectLinks project={project} labels={labels} />
@@ -220,9 +224,9 @@ function ProjectRow({ project, anchor, index, total, counterLabel, labels, local
 	);
 }
 
-/** Grupo de proyectos de la pestaña activa: cabecera propia y una fila con ancla por proyecto. */
+/** Grupo de proyectos (02.1, 02.2): cabecera propia con ancla para el selector y el índice lateral. */
 function ProjectGroup({
-	group,
+	id,
 	index,
 	label,
 	description,
@@ -231,7 +235,7 @@ function ProjectGroup({
 	locale,
 	labels,
 }: {
-	group: ProjectGroupId;
+	id: string;
 	index: string;
 	label: string;
 	description: string;
@@ -241,7 +245,7 @@ function ProjectGroup({
 	labels: Labels;
 }) {
 	return (
-		<div>
+		<div id={id} className="scroll-mt-24">
 			<motion.div {...scrollRevealConfig} className="grid-page gap-y-3 pb-8 pt-16 lg:pb-10 lg:pt-24">
 				<p className="meta col-span-4 flex items-baseline gap-3 text-subtle md:col-span-2 lg:col-span-3">
 					<span aria-hidden="true" className="text-signal">└</span>
@@ -256,7 +260,6 @@ function ProjectGroup({
 				<ProjectRow
 					key={project.title}
 					project={project}
-					anchor={projectAnchor(group, i)}
 					index={i}
 					total={items.length}
 					counterLabel={counterLabel}
@@ -272,20 +275,13 @@ export function ProjectsGrid() {
 	const { dict } = useLanguage();
 	const { projects } = dict;
 	const github = socialLinks.find((l) => l.icon === "github");
-	const group = useProjectGroup();
-	const panelRef = useRef<HTMLDivElement>(null);
-	const groups: Array<{ key: ProjectGroupId; index: string; label: string; description: string; items: Project[] }> = [
-		{ key: "personal", index: "02.1", ...projects.groups.personal, items: projects.items },
-		{ key: "professional", index: "02.2", ...projects.groups.professional, items: projects.professionalItems },
+	const [personal, professional] = PAGE_SECTIONS.projects;
+	const groups = [
+		{ ...personal, ...projects.groups.personal, items: projects.items },
+		{ ...professional, ...projects.groups.professional, items: projects.professionalItems },
 	];
-	const current = groups.find((g) => g.key === group) ?? groups[0];
+	const active = useActiveSection(GROUP_IDS) ?? personal.id;
 	const pageLabel = dict.nav.links.find((l) => l.href === ROUTES.projects)?.label ?? projects.title;
-
-	const select = (id: string, pinned: boolean) => {
-		setProjectGroup(id as ProjectGroupId);
-		// Desde la barra fija la lista nueva empieza arriba: si no, se quedaría a media altura de la anterior
-		if (pinned) panelRef.current?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
-	};
 
 	return (
 		<SectionShell id="projects" className="overflow-x-clip pt-20 pb-12 lg:pt-28 lg:pb-16">
@@ -300,28 +296,28 @@ export function ProjectsGrid() {
 					<GroupSwitch
 						name="projects-switch"
 						label={dict.ui.sectionNav}
-						options={groups.map((g) => ({ id: g.key, label: g.label }))}
-						value={current.key}
-						onSelect={select}
-						tabs={{ controls: "projects-panel" }}
+						options={groups.map((g) => ({ id: g.id, label: g.label }))}
+						value={active}
+						onSelect={(id) => goToSection(id)}
 						pageIndex="02"
 						pageLabel={pageLabel}
 					/>
 				}
 			/>
-			<div ref={panelRef} id="projects-panel" role="tabpanel" className="print-tight mt-6 scroll-mt-24 lg:mt-10">
-				<div key={current.key} className="tab-in">
+			<div className="print-tight mt-6 lg:mt-10">
+				{groups.map((group) => (
 					<ProjectGroup
-						group={current.key}
-						index={current.index}
-						label={current.label}
-						description={current.description.replace("{projects}", String(GITHUB_PROJECTS))}
-						items={current.items}
+						key={group.id}
+						id={group.id}
+						index={group.index}
+						label={group.label}
+						description={group.description.replace("{projects}", String(GITHUB_PROJECTS))}
+						items={group.items}
 						counterLabel={dict.ui.projectCounter}
 						locale={dict.ui.locale}
 						labels={projects}
 					/>
-				</div>
+				))}
 				<div aria-hidden="true" className="h-px bg-rule" />
 				{github ? (
 					<p className="print-hide pt-8">

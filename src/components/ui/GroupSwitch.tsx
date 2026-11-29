@@ -16,17 +16,15 @@ type Props = {
 	value: string;
 	/** `pinned`: la elección viene de la barra fija, con la cabecera de la página ya fuera de pantalla. */
 	onSelect: (id: string, pinned: boolean) => void;
-	/** Pestañas reales (cambian el contenido) o enlaces de salto dentro de la página. */
-	tabs?: { controls: string };
 	pageIndex: string;
 	pageLabel: string;
 };
 
 /**
- * Selector de grupo junto al titular de la ruta. Cuando el titular sale de pantalla, el mismo selector
+ * Selector de grupo junto al titular de la ruta: marca el grupo que se está viendo y salta al otro. Cuando el titular sale de pantalla, el mismo selector
  * reaparece en una barra fija bajo la cabecera, así queda a mano en móvil y tablet, donde no hay índice lateral.
  */
-export function GroupSwitch({ name, label, options, value, onSelect, tabs, pageIndex, pageLabel }: Props) {
+export function GroupSwitch({ name, label, options, value, onSelect, pageIndex, pageLabel }: Props) {
 	const ref = useRef<HTMLDivElement>(null);
 	const [pinned, setPinned] = useState(false);
 
@@ -42,17 +40,14 @@ export function GroupSwitch({ name, label, options, value, onSelect, tabs, pageI
 	}, []);
 
 	const list = (where: "inline" | "bar") => (
-		<div role={tabs ? "tablist" : "group"} aria-label={label} className="flex items-center gap-6">
+		<div role="group" aria-label={label} className="flex items-center gap-6">
 			{options.map((option) => {
 				const on = option.id === value;
 				return (
 					<button
 						key={option.id}
 						type="button"
-						role={tabs ? "tab" : undefined}
-						aria-selected={tabs ? on : undefined}
-						aria-controls={tabs?.controls}
-						aria-current={!tabs && on ? "true" : undefined}
+						aria-current={on ? "true" : undefined}
 						onClick={() => onSelect(option.id, where === "bar")}
 						className={cn(
 							"relative min-h-11 whitespace-nowrap text-[0.95rem]",

@@ -6,40 +6,28 @@ import { useLanguage } from "@/i18n";
 import { useActiveSection } from "@/lib/useActiveSection";
 import { cn } from "@/lib/utils";
 import { PAGE_SECTIONS, ROUTES } from "@/data/portfolio";
-import { projectAnchor, useProjectGroup } from "@/lib/useProjectGroup";
 
-type Section = { id: string; index: string; label?: string };
+type Section = { id: string; index: string };
 
 const trim = (path: string) => path.replace(/\/+$/, "") || "/";
 
 const BY_ROUTE: Record<string, ReadonlyArray<Section>> = {
 	[trim(ROUTES.home)]: PAGE_SECTIONS.home,
 	[trim(ROUTES.offer)]: PAGE_SECTIONS.offer,
+	[trim(ROUTES.projects)]: PAGE_SECTIONS.projects,
 	[trim(ROUTES.about)]: PAGE_SECTIONS.about,
 	[trim(ROUTES.contact)]: PAGE_SECTIONS.contact,
 };
 const NONE: ReadonlyArray<Section> = [];
-const PROJECTS_PATH = trim(ROUTES.projects);
 
 /**
  * Índice marginal desde 1280 px, siempre a la vista: lista las secciones de la ruta actual y un filete crece hasta la activa.
- * En Proyectos lista los proyectos de la pestaña elegida.
  * Vive en el layout, fuera de `main`: la animación de entrada de la ruta lo dejaría de anclar a la ventana.
  * En portátiles (1280–1519 px) va compacto para caber en el margen; el nombre aparece al pasar o enfocar.
  */
 export function SectionIndex() {
 	const { dict } = useLanguage();
-	const path = trim(usePathname());
-	const group = useProjectGroup();
-	const { items, professionalItems } = dict.projects;
-	const sections = useMemo<ReadonlyArray<Section>>(() => {
-		if (path !== PROJECTS_PATH) return BY_ROUTE[path] ?? NONE;
-		return (group === "personal" ? items : professionalItems).map((project, i) => ({
-			id: projectAnchor(group, i),
-			index: String(i + 1).padStart(2, "0"),
-			label: project.title,
-		}));
-	}, [path, group, items, professionalItems]);
+	const sections = BY_ROUTE[trim(usePathname())] ?? NONE;
 	const ids = useMemo(() => sections.map((s) => s.id), [sections]);
 	const active = useActiveSection(ids);
 	const activeIndex = sections.findIndex((s) => s.id === active);
@@ -104,7 +92,7 @@ export function SectionIndex() {
 											isActive ? "opacity-0 min-[1600px]:opacity-100" : "opacity-0",
 										)}
 									>
-										{section.label ?? dict.nav.sections[section.id] ?? section.id}
+										{dict.nav.sections[section.id] ?? section.id}
 									</span>
 								</a>
 							</li>

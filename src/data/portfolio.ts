@@ -53,7 +53,8 @@ export type Project = {
   /** Línea que sustituye a los enlaces cuando no hay demo ni código públicos (encargos de cliente). */
   note?: string;
   /** Mascota sentada sobre el filete superior de la fila (el gato del pie de la web de la finca). */
-  mascot?: "cat";
+  /** `tuner`: afinador bajo el título (la web de la violinista). */
+  mascot?: "cat" | "tuner";
   links: {
     demo?: string;
     code?: string;
@@ -97,6 +98,10 @@ export const PAGE_SECTIONS = {
     { id: "services", index: "01.2" },
     { id: "process", index: "01.3" },
   ],
+  projects: [
+    { id: "projects-personal", index: "02.1" },
+    { id: "projects-professional", index: "02.2" },
+  ],
   about: [
     { id: "about", index: "03" },
     { id: "experience", index: "03.1" },
@@ -113,7 +118,7 @@ export const heroContent = {
   location: "Madrid, Espa\u00f1a",
   availability: "Disponible para colaborar",
   subtitle:
-    "Creo en software simple, decisiones explicables y entregas que no rompen la confianza.",
+    "Un poco m\u00e1s geek de lo que me gustar\u00eda admitir, pero por eso tus cosas acaban funcionando solas.",
   image: {
     front: {
       src: "/images/retrato-hero.webp",
@@ -133,9 +138,9 @@ export const heroContent = {
 
 export const aboutContent = {
   textBlocks: [
-    "Empec\u00e9 en 2021 en Atos, en proyectos del Ministerio de Defensa. Pas\u00e9 por Fervimax (FCC) afilando la parte de DevOps y testing, luego Inetum modernizando interfaces cr\u00edticas del Ej\u00e9rcito del Aire. Ahora en Seres, automatizando el ciclo de despliegue de la plataforma central.",
-    "Perfil multidisciplinar con experiencia en todo el ciclo de desarrollo: an\u00e1lisis, dise\u00f1o, implementaci\u00f3n, despliegue y mantenimiento. Manejo el stack web moderno (Angular, React, Java/Spring, Node) junto a la capa DevOps que automatiza el ciclo (GitLab CI/CD, Nexus, Maven, Docker) y una capa fresca de desarrollo asistido por agentes IA para acelerar lo repetitivo y centrar la energ\u00eda donde aporta.",
-    "Madrid, ingl\u00e9s C2 y curiosidad permanente. Cuando no escribo c\u00f3digo juego a cl\u00e1sicos retro (s\u00ed, escrib\u00ed mi propio Space Invaders) o exploro lo \u00faltimo en IA.",
+    "Llevo desde 2021 haciendo software para sitios donde un fallo sale caro: Defensa, con Atos e Inetum; FCC, con Fervimax; y ahora Seres, donde me ocupo de que cada versión llegue a producción sin sustos.",
+    "Me llamo multidisciplinar porque he elegido estar en todas las fases: entender qué se necesita, diseñarlo, programarlo, desplegarlo y mantenerlo vivo. Hago front y back (Angular, React, Java/Spring, Node), automatizo lo que hay alrededor (GitLab CI/CD, Docker, Maven, Nexus) y uso agentes de IA para quitarme de encima lo repetitivo y dedicar la cabeza a lo que de verdad la necesita.",
+    "Fuera del trabajo sigo construyendo: Liberty, una aplicación para llevar el patrimonio de casa sin que tus datos salgan del ordenador, y webs por encargo para negocios reales, como la de una casa rural junto a Doñana.",
   ],
   highlights: [
     {
@@ -174,6 +179,7 @@ export const socialLinks: SocialLink[] = [
     icon: "linkedin",
   },
   { label: "GitHub", href: "https://github.com/AlonsoVine", icon: "github" },
+  { label: "Instagram", href: "https://www.instagram.com/alonso.vine/", icon: "instagram" },
 ];
 
 // Instagram aparece en hero, contacto y pie en cuanto tenga URL
@@ -206,6 +212,7 @@ export const skillCards: SkillCard[] = [
       "Angular",
       "React",
       "Next.js",
+      "Astro",
       "Spring Boot",
       "Express",
       "Django",
@@ -218,7 +225,10 @@ export const skillCards: SkillCard[] = [
       "Android SDK",
       "Tauri",
       "GSAP",
+      "Framer Motion",
       "WebGL (OGL)",
+      "Three.js",
+      "Web Audio API",
       "Lenis",
       "Vitest",
       "Playwright",
@@ -242,6 +252,7 @@ export const skillCards: SkillCard[] = [
       "SonarQube",
       "Nginx",
       "Vercel",
+      "Cloudflare Workers",
       "GitHub Pages",
     ],
   },
@@ -290,7 +301,7 @@ export const skillCards: SkillCard[] = [
     title: "IA aplicada al desarrollo",
     icon: "code",
     tone: "teal",
-    items: ["Claude Code", "GitHub Copilot", "ChatGPT"],
+    items: ["Claude Code", "GitHub Copilot", "ChatGPT", "OpenClaw"],
   },
 ];
 
@@ -442,7 +453,6 @@ export const experiences: Experience[] = [
 export const projects: Project[] = [
   {
     title: "Prensa",
-    featured: true,
     spotlight: true,
     showcase: "prensa",
     description:
@@ -512,7 +522,6 @@ export const projects: Project[] = [
   },
   {
     title: "PhotoDateRenamer",
-    featured: true,
     spotlight: true,
     singleImage: true,
     showcase: "renamer",
@@ -599,6 +608,29 @@ export const professionalProjects: Project[] = [
     links: {
       demo: "https://alonsovine.github.io/finca-olivar-de-gato/",
       code: "https://github.com/AlonsoVine/finca-olivar-de-gato",
+    },
+  },
+  {
+    title: "Belén Pérez",
+    featured: true,
+    spotlight: true,
+    description:
+      "Portfolio de la violinista Belén Pérez Mora. El scroll recorre su violín en 3D: se entra en la caja, donde nace el sonido y está su firma en la etiqueta del lutier, y se sale por las cuatro cuerdas, cada una con una faceta de su trayectoria. Repertorio para escuchar, su proyecto propio (ARQEA), galería y contrataciones.",
+    image: "/images/proyectos/belen/inicio.webp",
+    gallery: [
+      "/images/proyectos/belen/inicio.webp",
+      "/images/proyectos/belen/arco.webp",
+      "/images/proyectos/belen/interior.webp",
+      "/images/proyectos/belen/firma.webp",
+      "/images/proyectos/belen/cuerdas.webp",
+      "/images/proyectos/belen/repertorio.webp",
+    ],
+    tech: ["Vite", "Three.js", "GSAP", "Lenis", "3D en tiempo real", "Sonido"],
+    note: "Encargo de cliente",
+    mascot: "tuner",
+    links: {
+      demo: "https://alonsovine.github.io/belen-perez/",
+      code: "https://github.com/AlonsoVine/belen-perez",
     },
   },
 ];

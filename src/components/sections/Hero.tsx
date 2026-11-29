@@ -107,9 +107,12 @@ export function Hero() {
 									{ctas.secondary.label}
 									<span className="meta text-subtle">PDF</span>
 								</a>
-								<Link href={ctas.tertiary.href} className="link-rule text-ink">
-									{ctas.tertiary.label}
-								</Link>
+								{/* El span lleva el `lg:hidden`: `.link-rule` fija su propio display y ganaría a la utilidad */}
+								<span className="lg:hidden">
+									<Link href={ctas.tertiary.href} className="link-rule text-ink">
+										{ctas.tertiary.label}
+									</Link>
+								</span>
 							</div>
 							<ul className="print-hide mt-6 flex gap-6 short:mt-4">
 								{socialLinks.map((social) => (

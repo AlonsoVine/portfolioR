@@ -6,7 +6,6 @@ import { useLanguage } from "@/i18n";
 import { PAGE_SECTIONS, ROUTES } from "@/data/portfolio";
 import { EASE_OUT_EXPO, cn, revealWith, scrollRevealConfig } from "@/lib/utils";
 import { goToSection } from "@/lib/siteActions";
-import { GROUP_HASH } from "@/lib/useProjectGroup";
 import { INTEREST_PARAM, setContactInterest } from "@/lib/contactInterest";
 import { useActiveSection } from "@/lib/useActiveSection";
 import { GroupSwitch } from "../ui/GroupSwitch";
@@ -141,7 +140,7 @@ export function Offer() {
 									<span aria-hidden="true" className="link-arrow">→</span>
 								</Link>
 								{item.proof ? (
-									<Link href={`${ROUTES.projects}#${GROUP_HASH.professional}`} className="link-rule text-muted hover:text-ink">
+									<Link href={`${ROUTES.projects}#${PAGE_SECTIONS.projects[1].id}`} className="link-rule text-muted hover:text-ink">
 										{offer.proof}
 										<span aria-hidden="true" className="link-arrow">→</span>
 									</Link>

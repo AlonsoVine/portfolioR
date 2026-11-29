@@ -45,7 +45,7 @@ const SITE_FULL_URL = `${SITE_URL}/`;
 const DEFAULT_TITLE =
   "Alonso Viñé | Full Stack Developer (Angular · Java · React · DevOps)";
 const DESCRIPTION =
-  "Alonso Viñé Barrancos, Full Stack Developer en Madrid. Desde 2021 en proyectos para Defensa con Atos, Fervimax (FCC), Inetum y, ahora, Seres como DevOps Engineer. Formación en IA y agentes.";
+  "Alonso Viñé Barrancos, Full Stack Developer y DevOps Engineer en Madrid. Productos con agentes de IA, webs a medida y automatización de despliegues. Desde 2021 en Atos, Fervimax (FCC), Inetum y Seres.";
 const OG_IMAGE = `${SITE_URL}/assets/og-portfolio.png`;
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const HERO_AVATAR_PATH = `${BASE_PATH}/images/retrato-hero.webp`;
@@ -75,6 +75,8 @@ export const metadata: Metadata = {
     "GitLab CI/CD",
     "React Developer",
     "Portfolio",
+    "Webs a medida",
+    "Automatización con agentes de IA",
   ],
   authors: [
     {
@@ -132,6 +134,7 @@ const personJsonLd = {
   sameAs: [
     "https://github.com/AlonsoVine",
     "https://www.linkedin.com/in/alonso-viñé-barrancos/",
+    "https://www.instagram.com/alonso.vine/",
   ],
   knowsAbout: [
     "Angular",

@@ -4,6 +4,7 @@ import { ExperienceTimeline } from "@/components/sections/ExperienceTimeline";
 import { SkillsGrid } from "@/components/sections/SkillsGrid";
 import { Education } from "@/components/sections/Education";
 import { Terminal } from "@/components/sections/Terminal";
+import { CvPrintHeader } from "@/components/shared/CvPrintHeader";
 import { NextStop } from "@/components/ui/NextStop";
 import { ROUTES } from "@/data/portfolio";
 import { pageMetadata } from "@/lib/site";
@@ -18,6 +19,7 @@ export const metadata: Metadata = pageMetadata({
 export default function AboutPage() {
 	return (
 		<>
+			<CvPrintHeader />
 			<About />
 			<ExperienceTimeline />
 			<SkillsGrid />

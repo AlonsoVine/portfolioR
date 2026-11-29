@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { ROUTES } from "@/data/portfolio";
-import { GROUP_HASH } from "@/lib/useProjectGroup";
 
 /** Anclas de cuando el sitio era una sola página: los enlaces ya compartidos (`/#projects`) siguen llevando a su contenido. */
 const MOVED: Record<string, string> = {
@@ -13,8 +12,8 @@ const MOVED: Record<string, string> = {
 	"#education": `${ROUTES.about}#education`,
 	"#terminal": `${ROUTES.about}#terminal`,
 	"#projects": ROUTES.projects,
-	"#projects-personal": ROUTES.projects,
-	"#projects-professional": `${ROUTES.projects}#${GROUP_HASH.professional}`,
+	"#projects-personal": `${ROUTES.projects}#projects-personal`,
+	"#projects-professional": `${ROUTES.projects}#projects-professional`,
 	"#contact": ROUTES.contact,
 };
 

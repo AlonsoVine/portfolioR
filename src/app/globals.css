@@ -677,6 +677,11 @@ html[data-boot] .route-sweep {
   transition-delay: 0s;
 }
 
+/* Los botones llenan la barra: con el contorno hacia fuera, su borde superior quedaría bajo la cabecera */
+.subnav button:focus-visible {
+  outline-offset: -4px;
+}
+
 .switch-fill::before {
   content: "";
   position: absolute;
@@ -694,18 +699,9 @@ html[data-boot] .route-sweep {
   transform-origin: left center;
 }
 
-/* `backwards` y no `both`: al terminar no queda transform, y los flotantes de dentro siguen anclados a la ventana */
-.tab-in {
-  animation: route-in 0.7s var(--ease-out-expo) backwards;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .subnav {
     transition: none;
-  }
-
-  .tab-in {
-    animation: none;
   }
 }
 
@@ -831,6 +827,11 @@ html[data-boot] .route-sweep {
   opacity: 0.6;
 }
 
+/* El rótulo manda sobre el nombre de la ruta: un paso por encima del tamaño de `.meta` */
+.next-stop-label {
+  font-size: 0.9rem;
+}
+
 .next-stop-arrow {
   display: inline-block;
   font-size: 0.6em;
@@ -946,9 +947,12 @@ html[data-boot] .hero-caret {
   --base-fade: linear-gradient(to bottom, #000 74%, transparent 90%);
 }
 
+/* El recorte acaba en vertical por la derecha (el hombro sale del encuadre): un fundido lateral evita el corte seco, que en tema claro se ve */
 .portrait:has(.ascii-portrait.has-base) .portrait-mono {
-  -webkit-mask-image: var(--base-fade);
-  mask-image: var(--base-fade);
+  -webkit-mask-image: var(--base-fade), linear-gradient(to left, transparent, #000 10%);
+  mask-image: var(--base-fade), linear-gradient(to left, transparent, #000 10%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
 /* ───────── Revelados ───────── */
@@ -1085,29 +1089,53 @@ article:focus-within .media-frame::after,
   opacity: 0;
 }
 
-/* Retrato doble de «Sobre mí»: al señalarlo, la foto antigua cede media anchura y la actual entra por la izquierda */
+/* Retrato doble de «Sobre mí»: al señalarlo, la foto antigua cede sitio y la actual entra por la derecha.
+   La actual se queda con algo más de la mitad: es cuadrada y, cuanto más ancho su hueco, más escena enseña. */
 .duo-past,
-.duo-now,
-.duo-tag-past {
-  transition: transform 0.9s var(--ease-out-expo), left 0.9s var(--ease-out-expo);
+.duo-now {
+  transition: transform 0.9s var(--ease-out-expo);
 }
 
 .duo-now {
   position: absolute;
   inset-block: 0;
-  left: 0;
-  width: 50%;
+  right: 0;
+  width: 58%;
   overflow: hidden;
-  border-right: 1px solid var(--background);
-  transform: translate3d(-101%, 0, 0);
+  border-left: 1px solid var(--background);
+  transform: translate3d(101%, 0, 0);
 }
 
-.duo:is(:hover, :focus-within) .duo-past {
-  transform: translate3d(25%, 0, 0);
+.duo[data-open="true"] .duo-past {
+  /* Centra la figura de 2022 en el 42 % que le queda */
+  transform: translate3d(-29%, 0, 0);
 }
 
-.duo:is(:hover, :focus-within) .duo-now {
+.duo[data-open="true"] .duo-now {
   transform: none;
+}
+
+/* Solo con puntero real: en táctil el hover se queda pegado tras el toque y el botón no podría volver a cerrarlo */
+@media (hover: hover) {
+  .duo:hover .duo-past {
+    transform: translate3d(-29%, 0, 0);
+  }
+
+  .duo:hover .duo-now {
+    transform: none;
+  }
+}
+
+.duo-toggle {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  cursor: default;
+}
+
+/* Hacia dentro: el marco recorta lo que sobresale */
+.duo-toggle:focus-visible {
+  outline-offset: -5px;
 }
 
 .duo-tag {
@@ -1121,15 +1149,9 @@ article:focus-within .media-frame::after,
   text-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
 }
 
-/* La etiqueta de 2022 acompaña a su foto hasta la mitad derecha */
-.duo:is(:hover, :focus-within) .duo-tag-past {
-  left: calc(50% + 0.75rem);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .duo-past,
-  .duo-now,
-  .duo-tag-past {
+  .duo-now {
     transition: none;
   }
 }
@@ -1791,10 +1813,28 @@ html.retro-mode body::before {
     line-height: 1.42;
   }
 
+  @page {
+    size: A4;
+    margin: 13mm 14mm;
+  }
+
+  /* Los márgenes los pone la hoja, no el contenedor */
+  .page {
+    max-width: none !important;
+    padding-inline: 0 !important;
+  }
+
   .print-hide,
   .site-header,
   nav,
   .floating-ui,
+  .subnav,
+  .route-sweep,
+  .next-stop,
+  .duo-tag,
+  .signal-dot,
+  .grep-line,
+  .cert-details,
   video,
   img:not(.print-keep) {
     display: none !important;
@@ -1802,6 +1842,112 @@ html.retro-mode body::before {
 
   .print-only {
     display: block !important;
+  }
+
+  .cv-print-head {
+    margin-bottom: 6mm;
+    padding-bottom: 4mm !important;
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .route-in,
+  .pkg {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  /* El aire entre cabecera y contenido es de pantalla: en papel basta el margen de la cabecera */
+  .section-head ~ *,
+  .section-head ~ * > .grid-page,
+  .section-title + div {
+    margin-top: 0 !important;
+  }
+
+  #about .grid-page {
+    row-gap: 4mm !important;
+  }
+
+  #about .grid-page .grid {
+    margin-top: 3mm !important;
+    gap: 2mm !important;
+  }
+
+  #about p.font-display {
+    font-size: 14pt !important;
+    line-height: 1.2 !important;
+  }
+
+  #about dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    column-gap: 5mm !important;
+  }
+
+  #education .grid-page {
+    row-gap: 1mm !important;
+    padding-top: 2mm !important;
+    padding-bottom: 2mm !important;
+  }
+
+  #education .grid-page > p > span {
+    font-size: 18pt !important;
+  }
+
+  /* Un puesto largo puede partirse entre viñetas: si no, salta entero y deja media hoja en blanco */
+  #experience .print-row {
+    display: block !important;
+    break-inside: auto;
+  }
+
+  #experience .print-row h3 {
+    margin-top: 2mm;
+    break-after: avoid;
+  }
+
+  #experience .print-row h3 + .meta {
+    break-after: avoid;
+  }
+
+  #experience .print-row p.font-mono {
+    break-before: avoid;
+  }
+
+  #experience .print-row li {
+    break-inside: avoid;
+  }
+
+  #experience .print-row > div:first-of-type {
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  .stack-row dt .meta,
+  .cert-toggle {
+    display: none !important;
+  }
+
+  .stack-row {
+    row-gap: 1mm !important;
+  }
+
+  #education .print-row {
+    padding-top: 1.2mm !important;
+    padding-bottom: 1.2mm !important;
+  }
+
+  #education h3 {
+    font-size: 10pt !important;
+  }
+
+  #education h3 button {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) !important;
+    column-gap: 5mm !important;
+  }
+
+  #education h3 button .meta {
+    grid-column-start: 2 !important;
+    margin-top: 0 !important;
   }
 
   main section {
@@ -1894,6 +2040,24 @@ html.retro-mode body::before {
   footer {
     display: none !important;
   }
+}
+
+/* Afinador: ámbar mientras busca la nota, cian cuando la clava */
+.tuner path {
+  stroke: var(--highlight);
+  transition: stroke 0.5s ease;
+}
+
+.tuner [data-hz] {
+  transition: color 0.5s ease;
+}
+
+.tuner[data-tuned="1"] path {
+  stroke: var(--accent);
+}
+
+.tuner[data-tuned="1"] [data-hz] {
+  color: var(--foreground);
 }
 
 /* Gato de la finca: sentado sobre el filete, mueve la cola de vez en cuando y al pasar por la fila */

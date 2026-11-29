@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useLanguage } from "@/i18n";
 import { CONTACT_EMAIL } from "@/data/portfolio";
 import { useIsClient } from "@/lib/useIsClient";
+import { usePrintCv } from "@/lib/usePrintCv";
 import { BuildStamp } from "../ui/BuildStamp";
 import { DeployPipeline } from "../ui/DeployPipeline";
 import { RevealText } from "../shared/RevealText";
@@ -38,6 +39,7 @@ function MadridClock({ label, locale }: { label: string; locale: string }) {
 
 export function Footer() {
 	const { dict } = useLanguage();
+	const printCv = usePrintCv();
 	const year = new Date().getFullYear();
 	const navLinks = dict.nav.links;
 	const { role, location, title } = dict.hero;
@@ -108,7 +110,7 @@ export function Footer() {
 						<BuildStamp />
 						<button
 							type="button"
-							onClick={() => window.print()}
+							onClick={printCv}
 							title={dict.ui.print.hint}
 							className="meta link-rule py-3 text-ink"
 						>
