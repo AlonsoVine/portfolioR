@@ -15,7 +15,7 @@ export default function OfferPage() {
 	return (
 		<>
 			<Offer />
-			<NextStop to={ROUTES.contact} />
+			<NextStop to={ROUTES.projects} />
 		</>
 	);
 }

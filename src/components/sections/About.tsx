@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { CurtainReveal } from "../shared/CurtainReveal";
 import { SectionHeading } from "../shared/SectionHeading";
 import { SectionShell } from "../shared/SectionShell";
@@ -16,6 +17,7 @@ export function About() {
 	const [lead, ...paragraphs] = dict.about.textBlocks;
 	const highlights = dict.about.highlights;
 	const cta = dict.about.cta;
+	const [photoOpen, setPhotoOpen] = useState(false);
 
 	return (
 		<SectionShell id="about" className="pt-28 pb-28 sm:pt-36 lg:pt-44 lg:pb-40">
@@ -33,8 +35,15 @@ export function About() {
 					{...scrollRevealConfig}
 					className="print-hide col-span-3 md:col-span-3 lg:col-span-4 lg:row-span-2"
 				>
-					{/* Al señalar la foto, el encuadre se parte: la de 2022 se aparta a la mitad derecha y la actual entra por la izquierda */}
-					<CurtainReveal className="media-frame duo aspect-[4/5]">
+					{/* Al señalar la foto, el encuadre se parte: la de 2022 se aparta a la izquierda y la actual entra por la derecha, mirándola */}
+					<CurtainReveal
+						className="media-frame duo aspect-[4/5]"
+						data-open={photoOpen}
+						onPointerLeave={(event) => {
+							// Con ratón manda el hover: al salir no debe quedarse abierto por un clic anterior
+							if (event.pointerType === "mouse") setPhotoOpen(false);
+						}}
+					>
 						<Image
 							src={withBasePath("/assets/img/about-img.webp")}
 							alt={dict.ui.a11y.aboutPhotoAlt}
@@ -48,12 +57,23 @@ export function About() {
 								src={withBasePath("/assets/img/about-now.webp")}
 								alt=""
 								fill
-								sizes="(min-width: 1024px) 18vw, (min-width: 768px) 22vw, 45vw"
-								className="object-cover object-[50%_30%]"
+								sizes="(min-width: 1024px) 20vw, (min-width: 768px) 24vw, 48vw"
+								className="object-cover object-[95%_50%]"
 							/>
 							<span className="duo-tag meta">{dict.about.photoCaptionNow}</span>
 						</span>
 						<span className="duo-tag duo-tag-past meta">{dict.about.photoCaption}</span>
+						<button
+							type="button"
+							aria-label={dict.about.photoToggle}
+							aria-pressed={photoOpen}
+							className="duo-toggle"
+							onClick={() => setPhotoOpen((open) => !open)}
+							onBlur={() => setPhotoOpen(false)}
+							onKeyDown={(event) => {
+								if (event.key === "Escape") setPhotoOpen(false);
+							}}
+						/>
 					</CurtainReveal>
 				</motion.figure>
 

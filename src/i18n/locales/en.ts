@@ -51,9 +51,9 @@ export const en = {
     title: heroContent.title,
     role: "Full Stack Developer · DevOps & AI",
     location: "Madrid, Spain",
-    availability: "Available for new opportunities",
+    availability: "Available for collaboration",
     subtitle:
-      "I believe in simple software, explainable decisions and deliveries that don't break trust.",
+      "A bit more of a geek than I'd like to admit, but that's why your stuff ends up running itself.",
     ctas: {
       ...heroContent.ctas,
       primary: { ...heroContent.ctas.primary, label: "What I offer" },
@@ -70,14 +70,15 @@ export const en = {
     eyebrow: "Profile",
     photoCaption: "Photo · 2022",
     photoCaptionNow: "Now",
-    pullQuote: "I like things to work, and I like knowing why they work even more.",
+    photoToggle: "See the current photo next to the 2022 one",
+    pullQuote: "It is not enough that it works: I want to know why.",
     title: "Multidisciplinary by choice",
     description:
       "Full stack development and DevOps since 2021.",
     textBlocks: [
-      "I started in 2021 at Atos, on Spanish Ministry of Defence projects. Then Fervimax (FCC) sharpening DevOps and testing, and Inetum modernizing critical interfaces for the Air Force. Now at Seres, automating the deployment cycle of the central platform.",
-      "Multidisciplinary profile with experience across the full software development lifecycle: analysis, design, implementation, deployment and maintenance. I handle the modern web stack (Angular, React, Java/Spring, Node) alongside the DevOps layer that automates the cycle (GitLab CI/CD, Nexus, Maven, Docker) and a fresh layer of AI-agent-assisted development to accelerate repetitive work and focus energy where it matters.",
-      "Madrid-based, English C2 and permanent curiosity. When I'm not writing code I play retro classics (yes, I wrote my own Space Invaders) or explore the latest in AI.",
+      "Since 2021 I have been building software for places where a failure is expensive: Defence, with Atos and Inetum; FCC, with Fervimax; and now Seres, where I make sure every release reaches production without surprises.",
+      "I call myself multidisciplinary because I chose to be in every phase: understanding what is needed, designing it, building it, deploying it and keeping it alive. I do front and back end (Angular, React, Java/Spring, Node), automate everything around it (GitLab CI/CD, Docker, Maven, Nexus) and use AI agents to get the repetitive work out of the way and keep my head for what really needs it.",
+      "Outside work I keep building: Liberty, an app to track your household wealth without your data ever leaving your computer, and commissioned websites for real businesses, like the one for a country house next to Doñana.",
     ],
     highlights: aboutContent.highlights.map((item) => {
       if (item.title === "Madrid, España") {
@@ -133,12 +134,13 @@ export const en = {
           : card.title === "IA aplicada al desarrollo"
           ? "AI-assisted development"
           : card.title,
+      items: card.items.map((item) => (item === "Análisis de datos (R)" ? "Data analysis (R)" : item)),
     })),
   },
   experienceHeading: {
     eyebrow: "Experience",
     title: "Career",
-    description: "From the current role back to the first. All based in Madrid.",
+    description: "From the current role back to the first.",
   },
   experiences: experiences.map((exp) => ({
     ...exp,
@@ -153,11 +155,13 @@ export const en = {
         ? "Functional and Data Analyst & Scrum Master Assistant"
         : exp.title,
     period: exp.period.replace(/\b(Ene|Abr|Ago|Dic|Actual)\b/g, (m) => MONTHS_EN[m] ?? m),
-    location: exp.location,
+    location: exp.location?.replace("España", "Spain"),
     company: exp.company,
     project:
       exp.project === "Aplicación central de Seres"
         ? "Seres core application"
+        : exp.project === "Soluciones IoT internas"
+        ? "Internal IoT solutions"
         : exp.project,
     bullets: exp.bullets.map((bullet) => {
       // Preserve proper nouns by only translating common phrases
@@ -257,6 +261,14 @@ export const en = {
             note: "Client project",
           }
         : {}),
+      ...(p.title === "Belén Pérez"
+        ? {
+            description:
+              "Portfolio of the violinist Belén Pérez Mora. Scrolling travels through her violin in 3D: you go inside the body, where the sound is born and her signature sits on the luthier's label, and come out through the four strings, each one a facet of her career. Repertoire to listen to, her own project (ARQEA), a gallery and bookings.",
+            tech: ["Vite", "Three.js", "GSAP", "Lenis", "Real-time 3D", "Sound"],
+            note: "Client project",
+          }
+        : {}),
     })),
     codeLabel: "Code",
     demoLabel: "View demo",
@@ -292,6 +304,7 @@ export const en = {
       freedomValue: "42% covered",
       sample: "The app's sample household",
     },
+    tuner: { note: "A" },
     renamer: {
       window: "PhotoDateRenamer · holidays/",
       exif: "EXIF",
@@ -398,6 +411,7 @@ export const en = {
         details =
           "Certifies skills to manage basic Linux concepts: system operation, command line, file management, providing a solid base in open-source software.";
       } else if (index === 8) {
+        title = "Create and manage canvas apps with Power Apps";
         details =
           "Recognizes skills to design, build and manage apps in Power Apps, integrating data and creating personalized solutions without advanced programming.";
       } else if (index === 9) {
@@ -699,7 +713,7 @@ export const en = {
       sendAnother: "Send another message",
       linkedinDesc: "Professional profile",
       githubDesc: "Projects and code",
-      instagramDesc: "Day to day and projects",
+      instagramDesc: "Professional account",
       errors: {
         intent: "Pick a topic for your message.",
         nameRequired: "Name is required.",

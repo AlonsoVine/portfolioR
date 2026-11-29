@@ -33,7 +33,7 @@ El portfolio era una sola página pensada para recruiters. Había crecido demasi
 - Cabecera, pie, índice lateral y fondo viven en `layout.tsx`; `template.tsx` anima la entrada de cada ruta.
 - El fondo (`WaveField`) no se desmonta al navegar: cada ruta tiene una postura y la cinta viaja de una a otra.
 - Lo `fixed` que dependa de una ruta se monta fuera de `main` (layout o `Portal`): la animación de entrada de `main` lo dejaría sin anclar a la ventana.
-- Proyectos usa pestañas reales con el grupo en el hash (`#profesionales`); Servicios muestra todo y su selector solo salta.
+- Proyectos y Servicios muestran todos sus grupos seguidos; el selector junto al titular (y su barra fija) marca el que se ve y salta al otro.
 - `LegacyAnchors` redirige en la portada las anclas de la página única a su ruta nueva.
 - El idioma sigue sin estar en la URL (ADR-0003): los slugs van en español para los dos idiomas.
 

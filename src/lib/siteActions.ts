@@ -98,6 +98,25 @@ export function downloadFile(href: string) {
 	a.remove();
 }
 
+// En memoria y con caducidad: ni una recarga ni una navegación que no llegó a «Sobre mí» dejan una impresión pendiente
+const CV_PRINT_TTL = 8000;
+let cvPrintRequestedAt = 0;
+
+export function requestCvPrint() {
+	cvPrintRequestedAt = Date.now();
+}
+
+export function hasCvPrintRequest() {
+	return cvPrintRequestedAt > 0 && Date.now() - cvPrintRequestedAt < CV_PRINT_TTL;
+}
+
+/** Consume la petición: solo el primero que la toma imprime. */
+export function takeCvPrintRequest() {
+	const pending = hasCvPrintRequest();
+	cvPrintRequestedAt = 0;
+	return pending;
+}
+
 export function isTypingTarget(target: EventTarget | null) {
 	if (!(target instanceof HTMLElement)) return false;
 	return target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName);

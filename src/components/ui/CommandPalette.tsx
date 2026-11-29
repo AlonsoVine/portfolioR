@@ -17,6 +17,7 @@ import {
 	toggleRetro,
 	toggleTheme,
 } from "@/lib/siteActions";
+import { usePrintCv } from "@/lib/usePrintCv";
 import { Portal, useInertOutside } from "../shared/Portal";
 
 type Command = {
@@ -51,6 +52,7 @@ export function CommandPalette() {
 	const { palette } = dict.ui;
 	const reduce = useReducedMotion();
 	const router = useRouter();
+	const printCv = usePrintCv();
 	const [open, setOpen] = useState(false);
 	const [query, setQuery] = useState("");
 	const [active, setActive] = useState(0);
@@ -122,7 +124,7 @@ export function CommandPalette() {
 				setNotice(ok ? palette.done.copied : palette.done.failed.replace("{email}", CONTACT_EMAIL));
 			} },
 			{ id: "cv", group: "actions", label: palette.actions.cv, hint: "PDF", run: () => downloadFile(withBasePath(dict.hero.ctas.secondary.href)) },
-			{ id: "print", group: "actions", label: palette.actions.print, run: () => window.setTimeout(() => window.print(), 200) },
+			{ id: "print", group: "actions", label: palette.actions.print, run: () => { window.setTimeout(printCv, 200); } },
 			{ id: "retro", group: "actions", label: palette.actions.retro, hint: "↑↑↓↓←→←→BA", run: toggleRetro },
 			{ id: "top", group: "actions", label: palette.actions.top, run: () => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" }) },
 		];
@@ -138,7 +140,7 @@ export function CommandPalette() {
 		return [...nav, ...actions, ...links];
 		// `open` refresca la etiqueta del tema cada vez que se abre
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [dict, lang, setLang, palette, open, router]);
+	}, [dict, lang, setLang, palette, open, router, printCv]);
 
 	const visible = useMemo(() => (query ? commands.filter((c) => matches(c.label, query)) : commands), [commands, query]);
 	const safeActive = Math.min(active, Math.max(visible.length - 1, 0));

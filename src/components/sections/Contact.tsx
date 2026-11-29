@@ -345,9 +345,9 @@ export function Contact() {
 					noValidate
 					className="print-hide col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7"
 				>
-					<div className="flex items-baseline justify-between gap-4 border-t border-rule-strong pt-5">
+					<div className="flex flex-col gap-2 border-t border-rule-strong pt-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
 						<h2 className="font-display text-[2rem] leading-none text-ink">{contact.form.title}</h2>
-						<p className="meta text-right text-subtle">{contact.form.helper}</p>
+						<p className="meta text-subtle sm:text-right">{contact.form.helper}</p>
 					</div>
 
 					<div aria-hidden="true" className="pointer-events-none absolute left-[-9999px] top-auto h-px w-px overflow-hidden opacity-0">

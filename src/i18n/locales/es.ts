@@ -39,7 +39,8 @@ export const es = {
     eyebrow: "Perfil",
     photoCaption: "Foto · 2022",
     photoCaptionNow: "Actual",
-    pullQuote: "Me gusta que las cosas funcionen, y aún más saber por qué funcionan.",
+    photoToggle: "Ver la foto actual junto a la de 2022",
+    pullQuote: "No me vale con que funcione: quiero saber por qué.",
     title: "Multidisciplinar por elección",
     description:
       "Desarrollo full stack y DevOps desde 2021.",
@@ -57,7 +58,7 @@ export const es = {
   experienceHeading: {
     eyebrow: "Experiencia",
     title: "Trayectoria",
-    description: "Del puesto actual al primero. Todos en Madrid.",
+    description: "Del puesto actual al primero.",
   },
   projects: {
     eyebrow: "Proyectos",
@@ -109,6 +110,7 @@ export const es = {
       freedomValue: "42 % cubierto",
       sample: "Hogar de ejemplo de la app",
     },
+    tuner: { note: "La" },
     renamer: {
       window: "PhotoDateRenamer · vacaciones/",
       exif: "EXIF",
@@ -425,7 +427,7 @@ export const es = {
       sendAnother: "Enviar otro mensaje",
       linkedinDesc: "Perfil profesional",
       githubDesc: "Proyectos y código",
-      instagramDesc: "Día a día y proyectos",
+      instagramDesc: "Cuenta profesional",
       errors: {
         intent: "Selecciona el motivo del mensaje.",
         nameRequired: "El nombre es obligatorio.",
