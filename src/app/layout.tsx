@@ -43,9 +43,9 @@ const mono = IBM_Plex_Mono({
 
 const SITE_FULL_URL = `${SITE_URL}/`;
 const DEFAULT_TITLE =
-  "Alonso Viñé | Full Stack Developer (Angular · Java · React · DevOps)";
+  "Alonso Viñé | DevOps Engineer · CI/CD & Release Automation";
 const DESCRIPTION =
-  "Alonso Viñé Barrancos, Full Stack Developer y DevOps Engineer en Madrid. Productos con agentes de IA, webs a medida y automatización de despliegues. Desde 2021 en Atos, Fervimax (FCC), Inetum y Seres.";
+  "DevOps Engineer en Seres (Madrid): pipelines CI/CD, release automation y despliegues reproducibles. Full stack desde 2021 (Angular, React, Java/Spring), webs a medida y productos con agentes de IA.";
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const HERO_AVATAR_PATH = `${BASE_PATH}/images/retrato-hero.webp`;
 
@@ -113,7 +113,7 @@ const personJsonLd = {
   alternateName: "Alonso Viñé",
   url: SITE_FULL_URL,
   image: `${SITE_URL}/images/mi-foto.webp`,
-  jobTitle: "Full Stack Developer",
+  jobTitle: "DevOps Engineer",
   worksFor: { "@type": "Organization", name: "Seres" },
   address: {
     "@type": "PostalAddress",

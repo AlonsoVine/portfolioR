@@ -5,7 +5,7 @@ export const OG_IMAGE = {
 	url: `${SITE_URL}/assets/og-alonsovine.png`,
 	width: 1200,
 	height: 630,
-	alt: "Alonso Viñé | Full Stack Developer y DevOps Engineer",
+	alt: "Alonso Viñé | DevOps Engineer · CI/CD & Release Automation",
 };
 
 /** Metadatos de una ruta interior: título, descripción y canónica propios (el layout raíz fija los de la portada). */
