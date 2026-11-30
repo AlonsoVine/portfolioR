@@ -71,7 +71,7 @@ El layout raíz define `metadataBase`, defaults de OG y JSON-LD `Person`.
 ### D. Open Graph image
 
 - **Tamaño**: 1200×630 px, formato JPG/PNG/WebP, peso < 300 KB.
-- Una imagen genérica del sitio (`/assets/og-portfolio.png`) + override por ruta cuando aporte valor.
+- Una imagen genérica del sitio (`/assets/og-alonsovine.png`) + override por ruta cuando aporte valor.
 - Texto legible a tamaño preview (no apostar a que se lea descripción debajo).
 
 ### E. Accesibilidad / semántica (impacta SEO)
