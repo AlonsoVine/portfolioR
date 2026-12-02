@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Nada por defecto: cada job pide solo lo que necesita
+permissions: {}
+
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -13,12 +16,17 @@ jobs:
   build:
     if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'deploy:')
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
+      # Acciones fijadas por commit: una etiqueta movida no puede colar código en el despliegue
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -26,6 +34,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Audit dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Lint
+        run: npm run lint
+
+      # El build añade la política de seguridad (CSP) a cada página: ver scripts/csp.mjs
       - name: Build
         env:
           NEXT_PUBLIC_ENV: ${{ secrets.NEXT_PUBLIC_ENV }}
@@ -36,9 +51,11 @@ jobs:
         run: npm run build
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: out
+          # .well-known/security.txt empieza por punto: sin esto se quedaría fuera
+          include-hidden-files: true
 
   # Con el dominio configurado en Settings → Pages, GitHub redirige solo alonsovine.github.io/portfolioR/* a alonsovine.com.
   deploy:
@@ -52,4 +69,4 @@ jobs:
       url: https://alonsovine.com
     steps:
       - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

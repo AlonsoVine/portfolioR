@@ -172,14 +172,8 @@ export default function RootLayout({
           src="https://www.googletagmanager.com/gtag/js?id=G-SCJHRK7TQ7"
           strategy="afterInteractive"
         />
-        <Script id="google-analytics-config" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-SCJHRK7TQ7');
-          `}
-        </Script>
+        {/* En un fichero y no en línea: la CSP no admite scripts en línea que el build no pueda firmar */}
+        <Script src={`${BASE_PATH}/ga-init.js`} strategy="afterInteractive" />
         <link
           rel="preload"
           as="image"
