@@ -11,6 +11,7 @@ import { cn, EASE_OUT_EXPO } from "@/lib/utils";
 import { ROUTES } from "@/data/portfolio";
 import { openPalette } from "@/lib/siteActions";
 import { ScrambleText } from "../shared/ScrambleText";
+import { BrandInitial } from "../shared/BrandInitial";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const trim = (path: string) => path.replace(/\/+$/, "") || "/";
@@ -44,7 +45,7 @@ export function Header() {
 		<header className="site-header fixed inset-x-0 top-0 z-50 bg-paper print:hidden">
 			<div className="page flex h-14 items-center justify-between gap-6">
 				<Link href={ROUTES.home} className="font-display shrink-0 text-[1.35rem] leading-none text-ink">
-					Alonso Viñé
+					<BrandInitial word="Alonso" tone="a" /> <BrandInitial word="Viñé" tone="v" />
 				</Link>
 
 				<nav aria-label={dict.ui.a11y.mainNav} className="hidden lg:block">

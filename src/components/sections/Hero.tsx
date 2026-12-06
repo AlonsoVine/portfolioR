@@ -10,6 +10,7 @@ import { HeroStatus } from "../shared/HeroStatus";
 import { ScrambleText } from "../shared/ScrambleText";
 import { AsciiPortrait } from "../shared/AsciiPortrait";
 import { SocialIcon } from "../shared/SocialIcon";
+import { BrandInitial } from "../shared/BrandInitial";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
@@ -40,11 +41,11 @@ export function Hero() {
 				<div className="grid-page flex-1 gap-y-10 pb-10 lg:pb-0 short:gap-y-5">
 					<h1 className="hero-name col-span-4 pt-6 font-display text-[clamp(5.25rem,27vw,9rem)] leading-[0.8] tracking-[-0.03em] md:col-span-8 md:text-[clamp(8rem,20vw,12rem)] lg:col-span-8 lg:row-start-1 lg:pt-6 lg:text-[clamp(5rem,min(12.6vw,calc((100svh-29.5rem)*0.62)),14rem)] short:pt-2">
 						<span className="hero-line">
-							<span style={delay(80)}>{firstName}</span>
+							<span style={delay(80)}><BrandInitial word={firstName} tone="a" /></span>
 						</span>{" "}
 						<span className="hero-line pl-[0.5em] lg:pl-[1.15em]">
 							<span className="italic" style={delay(200)}>
-								{lastName}
+								<BrandInitial word={lastName} tone="v" />
 								<span aria-hidden="true" className="hero-caret" />
 							</span>
 						</span>

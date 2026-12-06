@@ -1156,6 +1156,15 @@ article:focus-within .media-frame::after,
   }
 }
 
+/* Iniciales del nombre con los colores del monograma */
+.brand-a {
+  color: var(--accent);
+}
+
+.brand-v {
+  color: var(--highlight);
+}
+
 /* Logos de empresa en una sola tinta */
 .logo-mono {
   filter: grayscale(1);

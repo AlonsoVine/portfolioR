@@ -52,9 +52,9 @@ export function Footer() {
 				<div className="grid-page gap-y-12 pt-10 pb-14 lg:pt-14 lg:pb-20">
 					<div className="col-span-4 md:col-span-8 lg:col-span-6">
 						<p aria-hidden="true" className="font-display text-[clamp(4rem,12vw,9.5rem)] leading-[0.82] tracking-[-0.03em] text-ink">
-							<RevealText text={firstName} />{" "}
+							<RevealText text={firstName} initial="a" />{" "}
 							<span className="italic">
-								<RevealText text={rest.join(" ")} />
+								<RevealText text={rest.join(" ")} initial="v" />
 							</span>
 						</p>
 						<p className="meta mt-6 text-muted">
