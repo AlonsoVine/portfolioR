@@ -632,8 +632,8 @@ export const professionalProjects: Project[] = [
     note: "Encargo de cliente",
     mascot: "cat",
     links: {
-      demo: "https://alonsovine.github.io/finca-olivar-de-gato/",
-      code: "https://github.com/AlonsoVine/finca-olivar-de-gato",
+      demo: "https://fincaolivardegato.com/",
+      code: "https://github.com/AlonsoVine/cli-finca-olivar-de-gato",
     },
   },
   {
