@@ -2094,3 +2094,260 @@ html.retro-mode body::before {
 @media (prefers-reduced-motion: reduce) {
   .perched-cat-tail { animation: none; }
 }
+
+/* ───────── Aurelia: la corona de laurel que se dora con los hábitos del día ─────────
+   Pórfido y oro de la marca de Aurelia; como en Prensa, es un objeto y vale igual en claro y en oscuro. */
+
+:root {
+  --aurelia-porphyry: #22121a;
+  --aurelia-porphyry-2: #3a2130;
+  --aurelia-gold: #c9a45c;
+  --aurelia-gold-hi: #f0d89c;
+  --aurelia-gold-lo: #8a6a2e;
+  --aurelia-bone: #efe6d6;
+  --aurelia-bone-2: #bcae98;
+  --aurelia-vein: rgba(227, 201, 142, 0.16);
+}
+
+.aurelia-stage {
+  background: var(--aurelia-porphyry);
+  border: 1px solid var(--aurelia-vein);
+  color: var(--aurelia-bone);
+}
+
+.aurelia-backdrop {
+  aspect-ratio: 1;
+  fill: none;
+  stroke: var(--aurelia-gold);
+  stroke-width: 0.8;
+  opacity: 0.13;
+}
+
+.aurelia-phone {
+  border: 1px solid var(--aurelia-gold-lo);
+  border-radius: 1.6rem;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.8);
+  transform: rotate(-4deg);
+  transition: transform 0.9s var(--ease-press, ease);
+}
+
+article:is(:hover, :focus-within) .aurelia-phone {
+  transform: rotate(-1.5deg) translateY(-2%);
+}
+
+.aurelia-stop-hi { stop-color: var(--aurelia-gold-hi); }
+.aurelia-stop-mid { stop-color: var(--aurelia-gold); }
+.aurelia-stop-lo { stop-color: var(--aurelia-gold-lo); }
+
+.aurelia-stem {
+  fill: none;
+  stroke: var(--aurelia-gold);
+  stroke-opacity: 0.5;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.aurelia-leaf {
+  fill: transparent;
+  stroke: var(--aurelia-gold);
+  stroke-opacity: 0.42;
+  stroke-width: 1;
+  transition: fill 0.6s ease, stroke-opacity 0.6s ease;
+  transition-delay: calc(var(--i, 0) * 40ms);
+}
+
+.aurelia-leaf.is-gold {
+  fill: url(#aurelia-gold);
+  stroke: var(--aurelia-gold-hi);
+  stroke-opacity: 0.7;
+}
+
+.aurelia-vein {
+  fill: none;
+  stroke-opacity: 0.3;
+  stroke-width: 0.7;
+}
+
+.aurelia-leaf.is-gold .aurelia-vein {
+  stroke: var(--aurelia-gold-lo);
+  stroke-opacity: 0.9;
+}
+
+.aurelia-bow {
+  fill: var(--aurelia-gold);
+  stroke: var(--aurelia-gold);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.aurelia-crown svg {
+  transition: filter 0.8s ease;
+}
+
+.aurelia-crown.is-complete svg {
+  filter: drop-shadow(0 0 18px rgba(227, 201, 142, 0.45));
+}
+
+.aurelia-count {
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  line-height: 0.9;
+  color: var(--aurelia-gold-hi);
+}
+
+.aurelia-of {
+  font-size: clamp(0.62rem, 1vw, 0.8rem);
+  color: var(--aurelia-bone-2);
+}
+
+.aurelia-seal {
+  position: absolute;
+  left: 50%;
+  bottom: -6%;
+  transform: translate(-50%, 6px);
+  opacity: 0;
+  white-space: nowrap;
+  font-size: clamp(0.5rem, 0.8vw, 0.66rem);
+  letter-spacing: 0.26em;
+  color: var(--aurelia-porphyry);
+  background: var(--aurelia-gold);
+  padding: 0.35em 0.9em;
+  border-radius: 999px;
+  transition: opacity 0.5s, transform 0.5s ease;
+}
+
+.aurelia-crown.is-complete .aurelia-seal {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.aurelia-today {
+  font-size: clamp(0.62rem, 0.9vw, 0.74rem);
+  letter-spacing: 0.24em;
+  color: var(--aurelia-gold);
+}
+
+.aurelia-habit {
+  display: grid;
+  grid-template-columns: 1.15rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.28em 0.6em;
+  border: 1px solid var(--aurelia-vein);
+  border-radius: 0.55rem;
+  background: var(--aurelia-porphyry-2);
+  font-size: clamp(0.66rem, 1vw, 0.8rem);
+  line-height: 1.35;
+  transition: border-color 0.4s;
+}
+
+.aurelia-habit.is-done {
+  border-color: var(--aurelia-gold-lo);
+}
+
+.aurelia-check {
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1px solid var(--aurelia-gold);
+  border-radius: 50%;
+  transition: background-color 0.35s;
+}
+
+.aurelia-check svg {
+  width: 72%;
+  fill: none;
+  stroke: var(--aurelia-porphyry);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 0.4s ease 0.1s;
+}
+
+.aurelia-habit.is-done .aurelia-check {
+  background: var(--aurelia-gold);
+}
+
+.aurelia-habit.is-done .aurelia-check svg {
+  stroke-dashoffset: 0;
+}
+
+.aurelia-detail {
+  color: var(--aurelia-bone-2);
+  font-size: 0.88em;
+}
+
+.aurelia-xp {
+  font-size: 0.85em;
+  color: var(--aurelia-gold);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.aurelia-habit.is-done .aurelia-xp {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurelia-phone,
+  .aurelia-leaf,
+  .aurelia-check svg,
+  .aurelia-seal { transition: none; }
+}
+
+/* Inscripción de Aurelia bajo el título: laurel en trazo y fecha romana; al señalar la fila el laurel se dora */
+.aurelia-inscription-stem {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 7;
+  stroke-linecap: round;
+  transition: stroke 0.5s ease;
+}
+
+.aurelia-inscription-leaf {
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 3;
+  transition: fill 0.4s ease, stroke 0.4s ease;
+  transition-delay: calc(var(--i, 0) * 30ms);
+}
+
+.aurelia-inscription-roman {
+  letter-spacing: 0.18em;
+  transition: color 0.5s ease;
+}
+
+.aurelia-inscription-plain {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.4s ease, transform 0.5s var(--ease-out-quart);
+}
+
+article:is(:hover, :focus-within) .aurelia-inscription-leaf {
+  fill: var(--aurelia-gold);
+  stroke: var(--aurelia-gold);
+}
+
+article:is(:hover, :focus-within) .aurelia-inscription-stem,
+article:is(:hover, :focus-within) .aurelia-inscription-roman {
+  stroke: var(--aurelia-gold);
+  color: var(--aurelia-gold);
+}
+
+article:is(:hover, :focus-within) .aurelia-inscription-plain {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .aurelia-inscription-plain {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurelia-inscription-leaf,
+  .aurelia-inscription-plain { transition: none; }
+}

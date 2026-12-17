@@ -12,6 +12,8 @@ import { Tuner } from "../ui/Tuner";
 import { PrensaRecord } from "../ui/PrensaRecord";
 import { RenamerShowcase } from "../ui/RenamerShowcase";
 import { LibertyChart, type LibertyCopy } from "../ui/LibertyChart";
+import { AureliaShowcase, type AureliaCopy } from "../ui/AureliaShowcase";
+import { AureliaInscription } from "../ui/AureliaInscription";
 import { cn, EASE_OUT_EXPO, scrollRevealConfig, withBasePath } from "@/lib/utils";
 import { useLanguage } from "@/i18n";
 import { GITHUB_PROJECTS, PAGE_SECTIONS, ROUTES, socialLinks, type Project } from "@/data/portfolio";
@@ -30,6 +32,7 @@ type Labels = {
 	logoAlt: string;
 	videoAlt: string;
 	liberty: LibertyCopy;
+	aurelia: AureliaCopy;
 	tuner: { note: string };
 	renamer: { window: string; exif: string; fallback: string; summary: string; replay: string };
 	prensa: { coverAlt: string; tagline: string; rec: string; facts: string; discLabel: string; hint: string };
@@ -200,6 +203,7 @@ function ProjectRow({ project, index, total, counterLabel, labels, locale }: { p
 					{project.title}
 				</h3>
 				{project.mascot === "tuner" ? <Tuner note={labels.tuner.note} /> : null}
+				{project.mascot === "inscription" ? <AureliaInscription label={labels.aurelia.inscription} locale={locale} /> : null}
 				<p className="print-compact-text max-w-[52ch] text-[1.0625rem] leading-relaxed text-muted">{project.description}</p>
 				<p className="print-compact-text font-mono text-[0.8rem] leading-relaxed text-subtle">{project.tech.join(" · ")}</p>
 				<ProjectLinks project={project} labels={labels} />
@@ -214,6 +218,8 @@ function ProjectRow({ project, index, total, counterLabel, labels, locale }: { p
 			>
 				{project.showcase === "prensa" ? (
 					<PrensaRecord image={project.image} copy={labels.prensa} />
+				) : project.showcase === "aurelia" ? (
+					<AureliaShowcase image={project.image} copy={labels.aurelia} />
 				) : project.showcase === "renamer" ? (
 					<RenamerShowcase image={project.image} alt={project.title} copy={labels.renamer} />
 				) : (

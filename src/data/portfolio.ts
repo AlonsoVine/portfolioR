@@ -49,12 +49,12 @@ export type Project = {
   demoLinkLabel?: string;
   singleImage?: boolean;
   /** Pieza con escenografía propia en lugar de la galería (ver ProjectsGrid). */
-  showcase?: "prensa" | "renamer" | "liberty";
+  showcase?: "prensa" | "renamer" | "liberty" | "aurelia";
   /** Línea que sustituye a los enlaces cuando no hay demo ni código públicos (encargos de cliente). */
   note?: string;
   /** Mascota sentada sobre el filete superior de la fila (el gato del pie de la web de la finca). */
-  /** `tuner`: afinador bajo el título (la web de la violinista). */
-  mascot?: "cat" | "tuner";
+  /** `tuner`: afinador bajo el título (la web de la violinista). `inscription`: fecha romana con laurel (Aurelia). */
+  mascot?: "cat" | "tuner" | "inscription";
   links: {
     demo?: string;
     code?: string;
@@ -518,6 +518,32 @@ export const projects: Project[] = [
     links: {
       demo: "https://liberty.alonsovine.com/",
       code: "https://github.com/AlonsoVine/liberty",
+    },
+  },
+  {
+    title: "Aurelia",
+    featured: true,
+    spotlight: true,
+    showcase: "aurelia",
+    mascot: "inscription",
+    description:
+      "App de bienestar inspirada en Marco Aurelio: hábitos y rutinas, entreno con sesión en directo y progresión de pesos, comida con la foto del plato analizada por IA y peso con previsión de llegada. Cada día cumplido dora una corona de laurel y se asciende de Tirón a Emperador. Se instala desde el navegador, gratis y sin cuentas.",
+    image: "/images/proyectos/aurelia/hoy.webp",
+    logo: "/images/proyectos/aurelia/icono.svg",
+    tech: [
+      "PWA instalable",
+      "React",
+      "Vite",
+      "Node.js",
+      "SQLite",
+      "Claude API",
+      "Avisos push",
+      "Docker",
+      "Sin cuentas",
+    ],
+    links: {
+      demo: "https://aurelia.alonsovine.com/",
+      code: "https://github.com/AlonsoVine/aurelia-app",
     },
   },
   {

@@ -243,7 +243,7 @@ export const en = {
       personal: {
         label: "Personal",
         description:
-          "Five projects picked from the more than {projects} I keep on GitHub. Open source and, where there is one, a live demo.",
+          "Six projects picked from the more than {projects} I keep on GitHub. Open source and, where there is one, a live demo.",
       },
       professional: {
         label: "Professional",
@@ -304,6 +304,23 @@ export const en = {
       freedomValue: "42% covered",
       sample: "The app's sample household",
     },
+    aurelia: {
+      phoneAlt: "Aurelia's Today screen on a phone: the laurel crown, the streak and the day's habits",
+      today: "TODAY",
+      habits: [
+        { name: "Skincare", detail: "morning" },
+        { name: "Creatine", detail: "5 g" },
+        { name: "Water", detail: "8 glasses" },
+        { name: "10,000 steps", detail: "any time" },
+        { name: "Read", detail: "evening" },
+        { name: "Skincare", detail: "evening" },
+      ],
+      of: "of {n} done",
+      complete: "Day complete",
+      seal: "DIES PERFECTVS",
+      hint: "Hover to start another day",
+      inscription: "today, {date}",
+    },
     tuner: { note: "A" },
     renamer: {
       window: "PhotoDateRenamer · holidays/",
@@ -326,6 +343,7 @@ export const en = {
       demoLinkLabel:
         p.title === "Prensa" ||
         p.title === "Liberty" ||
+        p.title === "Aurelia" ||
         p.title === "Jardín Digital" ||
         p.title === "PhotoDateRenamer"
           ? "View website"
@@ -358,6 +376,8 @@ export const en = {
               "No accounts",
               "No telemetry",
             ]
+          : p.title === "Aurelia"
+          ? ["Installable PWA", "React", "Vite", "Node.js", "SQLite", "Claude API", "Push notifications", "Docker", "No accounts"]
           : p.title === "PhotoDateRenamer"
           ? ["Browser", "EXIF metadata", "Local processing", "Batch renaming"]
           : p.tech,
@@ -366,6 +386,8 @@ export const en = {
           ? "Desktop app that turns a public YouTube playlist into a folder of MP3s with title, artist, album, track number and cover art. Everything happens on your computer: no accounts, no cookies and no telemetry. Its website, with a WebGL record spinning at a true 33⅓ rpm, is part of the project."
           : p.title === "Liberty"
           ? "Desktop app for managing household wealth: bring accounts, investments, property and debt together, and track income, spending and performance over time. Private by design: runs locally, with no accounts or servers."
+          : p.title === "Aurelia"
+          ? "Wellbeing app inspired by Marcus Aurelius: habits and routines, training with a live session and weight progression, meals with the plate photo analysed by AI, and weight with a projected arrival date. Every completed day gilds a laurel crown and you rise from Tiro to Emperor. Installs from the browser, free and with no accounts."
           : p.title === "Jardín Digital"
           ? "Handcrafted web app to record and accompany the life of plants. Includes KPI dashboard, dynamic search/filters, export to JSON/TXT/CSV, light/dark theme, ambient sound and floating leaves."
           : p.title === "PhotoDateRenamer"

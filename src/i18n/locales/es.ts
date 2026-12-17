@@ -68,7 +68,7 @@ export const es = {
       personal: {
         label: "Personales",
         description:
-          "Cinco proyectos escogidos entre los más de {projects} que tengo en GitHub. Código abierto y, cuando existe, demo en vivo.",
+          "Seis proyectos escogidos entre los más de {projects} que tengo en GitHub. Código abierto y, cuando existe, demo en vivo.",
       },
       professional: {
         label: "Profesionales",
@@ -110,6 +110,23 @@ export const es = {
       freedomValue: "42 % cubierto",
       sample: "Hogar de ejemplo de la app",
     },
+    aurelia: {
+      phoneAlt: "Pantalla Hoy de Aurelia en el móvil: la corona de laurel, la racha y los hábitos del día",
+      today: "HOY",
+      habits: [
+        { name: "Cuidado de la piel", detail: "mañana" },
+        { name: "Creatina", detail: "5 g" },
+        { name: "Agua", detail: "8 vasos" },
+        { name: "10.000 pasos", detail: "cuando sea" },
+        { name: "Leer", detail: "noche" },
+        { name: "Cuidado de la piel", detail: "noche" },
+      ],
+      of: "de {n} hechos",
+      complete: "Día completo",
+      seal: "DIES PERFECTVS",
+      hint: "Pasa por encima para empezar otro día",
+      inscription: "hoy, {date}",
+    },
     tuner: { note: "La" },
     renamer: {
       window: "PhotoDateRenamer · vacaciones/",
@@ -131,6 +148,7 @@ export const es = {
       demoLinkLabel:
         project.title === "Prensa" ||
         project.title === "Liberty" ||
+        project.title === "Aurelia" ||
         project.title === "Jardín Digital" ||
         project.title === "PhotoDateRenamer"
           ? "Ver web"
