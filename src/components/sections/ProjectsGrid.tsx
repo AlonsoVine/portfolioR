@@ -13,7 +13,7 @@ import { PrensaRecord } from "../ui/PrensaRecord";
 import { RenamerShowcase } from "../ui/RenamerShowcase";
 import { LibertyChart, type LibertyCopy } from "../ui/LibertyChart";
 import { AureliaShowcase, type AureliaCopy } from "../ui/AureliaShowcase";
-import { AureliaInscription } from "../ui/AureliaInscription";
+import { AureliaInscription, AureliaLaurel } from "../ui/AureliaInscription";
 import { cn, EASE_OUT_EXPO, scrollRevealConfig, withBasePath } from "@/lib/utils";
 import { useLanguage } from "@/i18n";
 import { GITHUB_PROJECTS, PAGE_SECTIONS, ROUTES, socialLinks, type Project } from "@/data/portfolio";
@@ -201,6 +201,7 @@ function ProjectRow({ project, index, total, counterLabel, labels, locale }: { p
 				</div>
 				<h3 className={cn("font-display leading-[0.95] text-ink break-words", large ? "text-[clamp(2.5rem,4.4vw,4.25rem)]" : "text-[clamp(2.1rem,3.4vw,3rem)]")}>
 					{project.title}
+					{project.mascot === "inscription" ? <AureliaLaurel /> : null}
 				</h3>
 				{project.mascot === "tuner" ? <Tuner note={labels.tuner.note} /> : null}
 				{project.mascot === "inscription" ? <AureliaInscription label={labels.aurelia.inscription} locale={locale} /> : null}

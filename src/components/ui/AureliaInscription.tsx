@@ -45,10 +45,21 @@ function romanDate(d: Date) {
 	return `${text} ${roman(y)}`;
 }
 
-/**
- * Inscripción bajo el título de Aurelia: la fecha de hoy al modo romano junto a un laurel en trazo.
- * Al señalar la fila el laurel se dora hoja a hoja y aparece la fecha en cristiano.
- */
+/** Laurel en trazo junto al título de Aurelia: al señalar la fila se dora hoja a hoja. */
+export function AureliaLaurel() {
+	return (
+		<svg aria-hidden="true" viewBox="0 0 240 240" className="aurelia-inscription-laurel ml-[0.22em] inline-block h-[0.82em] w-[0.82em] overflow-visible align-baseline">
+			{STEMS.map((d) => (
+				<path key={d} d={d} className="aurelia-inscription-stem" />
+			))}
+			{LEAVES.map((transform, i) => (
+				<path key={transform} d={LEAF} transform={transform} className="aurelia-inscription-leaf" style={{ "--i": i } as CSSProperties} />
+			))}
+		</svg>
+	);
+}
+
+/** Inscripción bajo el título de Aurelia: la fecha de hoy al modo romano; al señalar la fila se dora y aparece la fecha en cristiano. */
 export function AureliaInscription({ label, locale }: { label: string; locale: string }) {
 	const [date, setDate] = useState<{ roman: string; plain: string } | null>(null);
 
@@ -66,14 +77,6 @@ export function AureliaInscription({ label, locale }: { label: string; locale: s
 
 	return (
 		<p className="aurelia-inscription meta print-hide flex items-center gap-3 text-subtle">
-			<svg aria-hidden="true" viewBox="0 0 240 240" className="aurelia-inscription-laurel h-7 w-7 shrink-0 overflow-visible">
-				{STEMS.map((d) => (
-					<path key={d} d={d} className="aurelia-inscription-stem" />
-				))}
-				{LEAVES.map((transform, i) => (
-					<path key={transform} d={LEAF} transform={transform} className="aurelia-inscription-leaf" style={{ "--i": i } as CSSProperties} />
-				))}
-			</svg>
 			<span className={cn(cinzel.className, "aurelia-inscription-roman whitespace-nowrap")} title={date?.plain}>
 				{date?.roman ?? "AVRELIA"}
 			</span>

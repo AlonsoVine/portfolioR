@@ -2301,7 +2301,7 @@ article:is(:hover, :focus-within) .aurelia-phone {
 .aurelia-inscription-stem {
   fill: none;
   stroke: currentColor;
-  stroke-width: 7;
+  stroke-width: 4;
   stroke-linecap: round;
   transition: stroke 0.5s ease;
 }
