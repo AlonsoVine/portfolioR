@@ -64,7 +64,7 @@ export const STEMS = [stem(1), stem(-1)];
 
 const SCREENS: AureliaArea[] = ["routines", "food", "training", "sleep"];
 const SCREEN_FILE: Record<AureliaArea, string> = {
-	routines: "hoy.webp",
+	routines: "hoy-2.webp",
 	food: "comida.webp",
 	training: "entreno-semana.webp",
 	sleep: "sueno-sol.webp",
