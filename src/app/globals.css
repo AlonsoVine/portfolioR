@@ -2107,6 +2107,8 @@ html.retro-mode body::before {
   --aurelia-bone: #efe6d6;
   --aurelia-bone-2: #bcae98;
   --aurelia-vein: rgba(227, 201, 142, 0.16);
+  --aurelia-patina: #86b5a2;
+  --aurelia-patina-bg: rgba(134, 181, 162, 0.1);
 }
 
 .aurelia-stage {
@@ -2178,6 +2180,12 @@ article:is(:hover, :focus-within) .aurelia-phone {
   stroke: var(--aurelia-gold);
   stroke-width: 1.2;
   stroke-linejoin: round;
+}
+
+.aurelia-bow-tails {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
 }
 
 .aurelia-crown svg {
@@ -2279,6 +2287,16 @@ article:is(:hover, :focus-within) .aurelia-phone {
   font-size: 0.88em;
 }
 
+.aurelia-area-icon {
+  width: 1.05em;
+  height: 1.05em;
+  fill: none;
+  stroke: var(--aurelia-gold);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .aurelia-xp {
   font-size: 0.85em;
   color: var(--aurelia-gold);
@@ -2286,12 +2304,69 @@ article:is(:hover, :focus-within) .aurelia-phone {
   transition: opacity 0.4s;
 }
 
-.aurelia-habit.is-done .aurelia-xp {
+.aurelia-habit.is-done .aurelia-xp,
+.aurelia-tile.is-done .aurelia-xp {
+  opacity: 0.8;
+}
+
+.aurelia-tile {
+  display: grid;
+  gap: 0.15em;
+  min-width: 0;
+  padding: 0.4em 0.5em;
+  border: 1px solid var(--aurelia-vein);
+  border-radius: 0.55rem;
+  background: var(--aurelia-porphyry-2);
+  font-size: clamp(0.6rem, 0.9vw, 0.74rem);
+  line-height: 1.25;
+  transition: border-color 0.4s, background-color 0.4s;
+}
+
+.aurelia-tile-title {
+  font-weight: 600;
+  font-size: 0.86em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--aurelia-gold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .aurelia-tile { padding: 0.35em 0.3em; }
+  .aurelia-tile-title { letter-spacing: 0; text-transform: none; font-size: 0.85em; }
+}
+
+.aurelia-tile-text {
+  color: var(--aurelia-bone-2);
+}
+
+.aurelia-tile.is-done {
+  border-color: var(--aurelia-patina);
+  background: var(--aurelia-patina-bg);
+}
+
+.aurelia-tile.is-done .aurelia-area-icon {
+  stroke: var(--aurelia-patina);
+}
+
+.aurelia-tile.is-done .aurelia-tile-text {
+  color: var(--aurelia-patina);
+}
+
+.aurelia-screen {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.aurelia-screen.is-on {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .aurelia-phone,
+  .aurelia-screen,
   .aurelia-leaf,
   .aurelia-check svg,
   .aurelia-seal { transition: none; }

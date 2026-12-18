@@ -305,15 +305,23 @@ export const en = {
       sample: "The app's sample household",
     },
     aurelia: {
-      phoneAlt: "Aurelia's Today screen on a phone: the laurel crown, the streak and the day's habits",
+      screens: {
+        routines: "Aurelia's Today screen on a phone: the laurel crown, the streak and the day's habits",
+        food: "Aurelia's Food screen: calories left, the day's macros and what was logged for breakfast",
+        training: "Aurelia's Training screen: the week's plan by muscle group and today's leg session",
+        sleep: "Aurelia's Sleep screen: last night on a 24-hour clock with Roman numerals, 7 h 50",
+      },
       today: "TODAY",
       habits: [
-        { name: "Skincare", detail: "morning" },
         { name: "Creatine", detail: "5 g" },
         { name: "Water", detail: "8 glasses" },
         { name: "10,000 steps", detail: "any time" },
-        { name: "Read", detail: "evening" },
-        { name: "Skincare", detail: "evening" },
+        { name: "Read", detail: "evening · 20 pages" },
+      ],
+      tiles: [
+        { area: "training" as const, title: "Training", todo: "Legs today", done: "Session done", xp: 50 },
+        { area: "sleep" as const, title: "Sleep", todo: "Last night 7 h 50", done: "Night logged" },
+        { area: "food" as const, title: "Food", todo: "1,073 kcal left", done: "Day logged", xp: 15 },
       ],
       of: "of {n} done",
       complete: "Day complete",
@@ -387,7 +395,7 @@ export const en = {
           : p.title === "Liberty"
           ? "Desktop app for managing household wealth: bring accounts, investments, property and debt together, and track income, spending and performance over time. Private by design: runs locally, with no accounts or servers."
           : p.title === "Aurelia"
-          ? "Wellbeing app inspired by Marcus Aurelius: habits and routines, training with a live session and weight progression, meals with the plate photo analysed by AI, and weight with a projected arrival date. Every completed day gilds a laurel crown and you rise from Tiro to Emperor. Installs from the browser, free and with no accounts."
+          ? "Wellbeing app inspired by Marcus Aurelius: habits and routines, training with a live session and weight progression, meals with the plate photo analysed by AI, sleep on a 24-hour clock, and weight with a projected arrival date. Every completed day gilds a laurel crown and you rise from Tiro to Emperor. Installs from the browser, free and with no accounts."
           : p.title === "Jardín Digital"
           ? "Handcrafted web app to record and accompany the life of plants. Includes KPI dashboard, dynamic search/filters, export to JSON/TXT/CSV, light/dark theme, ambient sound and floating leaves."
           : p.title === "PhotoDateRenamer"

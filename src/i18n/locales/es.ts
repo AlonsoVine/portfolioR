@@ -111,15 +111,23 @@ export const es = {
       sample: "Hogar de ejemplo de la app",
     },
     aurelia: {
-      phoneAlt: "Pantalla Hoy de Aurelia en el móvil: la corona de laurel, la racha y los hábitos del día",
+      screens: {
+        routines: "Pantalla Hoy de Aurelia en el móvil: la corona de laurel, la racha y los hábitos del día",
+        food: "Pantalla Comida de Aurelia: kcal que quedan, macros del día y lo apuntado en el desayuno",
+        training: "Pantalla Entreno de Aurelia: el plan de la semana por músculos y la sesión de pierna de hoy",
+        sleep: "Pantalla Sueño de Aurelia: la noche en un reloj de 24 horas con números romanos, 7 h 50",
+      },
       today: "HOY",
       habits: [
-        { name: "Cuidado de la piel", detail: "mañana" },
         { name: "Creatina", detail: "5 g" },
         { name: "Agua", detail: "8 vasos" },
         { name: "10.000 pasos", detail: "cuando sea" },
-        { name: "Leer", detail: "noche" },
-        { name: "Cuidado de la piel", detail: "noche" },
+        { name: "Leer", detail: "noche · 20 páginas" },
+      ],
+      tiles: [
+        { area: "training" as const, title: "Entreno", todo: "Hoy toca Pierna", done: "Sesión hecha", xp: 50 },
+        { area: "sleep" as const, title: "Sueño", todo: "Anoche 7 h 50", done: "Noche apuntada" },
+        { area: "food" as const, title: "Comida", todo: "1.073 kcal libres", done: "Día apuntado", xp: 15 },
       ],
       of: "de {n} hechos",
       complete: "Día completo",

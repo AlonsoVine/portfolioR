@@ -3,7 +3,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 import { cinzel } from "./aureliaFont";
-import { LEAF, LEAVES, STEMS } from "./AureliaShowcase";
+import { BOW, BOW_AT, LEAF, PAIRS, STEMS } from "./AureliaShowcase";
 
 const MONTHS = ["IAN.", "FEB.", "MART.", "APR.", "MAI.", "IVN.", "IVL.", "AVG.", "SEPT.", "OCT.", "NOV.", "DEC."];
 
@@ -45,16 +45,21 @@ function romanDate(d: Date) {
 	return `${text} ${roman(y)}`;
 }
 
-/** Laurel en trazo junto al título de Aurelia: al señalar la fila se dora hoja a hoja. */
+/** Laurel en trazo junto al título de Aurelia, el mismo de la app: al señalar la fila se dora par a par. */
 export function AureliaLaurel() {
 	return (
-		<svg aria-hidden="true" viewBox="0 0 240 240" className="aurelia-inscription-laurel ml-[0.22em] inline-block h-[0.82em] w-[0.82em] overflow-visible align-baseline">
+		<svg aria-hidden="true" viewBox="18 18 204 216" className="aurelia-inscription-laurel ml-[0.24em] inline-block h-[1.08em] w-[1.02em] overflow-visible align-[-0.16em]">
 			{STEMS.map((d) => (
 				<path key={d} d={d} className="aurelia-inscription-stem" />
 			))}
-			{LEAVES.map((transform, i) => (
-				<path key={transform} d={LEAF} transform={transform} className="aurelia-inscription-leaf" style={{ "--i": i } as CSSProperties} />
+			{PAIRS.map((pair, i) => (
+				<g key={pair[0]} className="aurelia-inscription-leaf" style={{ "--i": i } as CSSProperties}>
+					{pair.map((transform) => (
+						<path key={transform} d={LEAF} transform={transform} />
+					))}
+				</g>
 			))}
+			<path d={BOW} transform={BOW_AT} className="aurelia-inscription-leaf" style={{ "--i": PAIRS.length } as CSSProperties} />
 		</svg>
 	);
 }

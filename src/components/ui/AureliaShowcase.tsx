@@ -7,10 +7,13 @@ import { cn, withBasePath } from "@/lib/utils";
 import { cinzel } from "./aureliaFont";
 
 
+export type AureliaArea = "routines" | "training" | "food" | "sleep";
+
 export type AureliaCopy = {
-	phoneAlt: string;
+	screens: Record<AureliaArea, string>;
 	today: string;
 	habits: { name: string; detail: string }[];
+	tiles: { area: Exclude<AureliaArea, "routines">; title: string; todo: string; done: string; xp?: number }[];
 	of: string;
 	complete: string;
 	seal: string;
@@ -18,41 +21,86 @@ export type AureliaCopy = {
 	inscription: string;
 };
 
-// Mismo trazado que la corona de la app (Corona.jsx) y de su web: dos ramas abiertas arriba y atadas abajo
+// Mismo trazado que la corona de la app (Corona.jsx) y de su web: dos ramas abiertas arriba y atadas abajo,
+// nueve pares de hojas por rama (una hacia fuera y otra hacia dentro) que menguan hacia las puntas
 const C = 120;
-const R = 92;
-const PER_SIDE = 11;
-export const LEAF = "M0,0 L4,0 C10,-9 23,-10 34,0 C23,10 10,9 4,0Z";
-export const VEIN = "M4,0 L29,0";
-const STEP_MS = 620;
+const R = 88;
+const FROM = 16;
+const TO = 132;
+const PER_SIDE = 9;
+export const LEAF = "M0,0 C9,-11.5 25,-12.5 37,0 C25,12.5 9,11.5 0,0Z";
+export const VEIN = "M1.5,0 C12,-1 24,-1 33,0";
+export const BOW = "M0,0 C-11,-10 -23,-8 -21,1 C-19,8 -8,6 0,0Z M0,0 C11,-10 23,-8 21,1 C19,8 8,6 0,0Z";
+export const BOW_TAILS = "M-3,3 L-12,20 M3,3 L12,20";
+export const BOW_AT = `translate(${C} ${C + R + 4})`;
+const STEP_MS = 760;
 const rad = (g: number) => (g * Math.PI) / 180;
+const pos = (ang: number, r: number) => [C + r * Math.cos(rad(ang)), C + r * Math.sin(rad(ang))];
+const place = (ang: number, r: number, turn: number, scale: number) => {
+	const [x, y] = pos(ang, r);
+	return `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(1)}) scale(${scale.toFixed(2)})`;
+};
 
 function stem(s: number) {
 	const p: string[] = [];
-	for (let a = 12; a <= 156; a += 6) {
-		const g = 90 + s * a;
-		p.push(`${(C + R * Math.cos(rad(g))).toFixed(1)},${(C + R * Math.sin(rad(g))).toFixed(1)}`);
-	}
+	for (let a = FROM; a <= TO; a += 4) p.push(pos(90 + s * a, R).map((v) => v.toFixed(1)).join(","));
 	return `M${p.join(" L")}`;
 }
 
-export const LEAVES = Array.from({ length: PER_SIDE * 2 }, (_, i) => {
+/** Pares de hojas de abajo arriba y alternando ramas; el último de cada rama lleva además la hoja de la punta. */
+export const PAIRS = Array.from({ length: PER_SIDE * 2 }, (_, i) => {
 	const s = i % 2 === 0 ? 1 : -1;
 	const k = Math.floor(i / 2);
 	const t = k / (PER_SIDE - 1);
-	const ang = 90 + s * (16 + t * 138);
-	const out = k % 2 === 0 ? 1 : -1;
-	const r = R + out * 1.5;
-	const x = C + r * Math.cos(rad(ang));
-	const y = C + r * Math.sin(rad(ang));
-	const turn = ang + s * 90 + s * out * -44;
-	return `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(1)}) scale(${(1 - t * 0.3).toFixed(2)})`;
+	const ang = 90 + s * (FROM + 6 + t * (TO - FROM - 10));
+	const scale = 1 - t * 0.42;
+	const pair = [1, -1].map((out) =>
+		place(ang, R + out * 2.5, ang + s * 90 + s * out * (out > 0 ? -42 : -30), scale * (out > 0 ? 1 : 0.74)),
+	);
+	if (k === PER_SIDE - 1) pair.push(place(90 + s * TO, R, 90 + s * TO + s * 90, 0.62));
+	return pair;
 });
 export const STEMS = [stem(1), stem(-1)];
 
+const SCREENS: AureliaArea[] = ["routines", "food", "training", "sleep"];
+const SCREEN_FILE: Record<AureliaArea, string> = {
+	routines: "hoy.webp",
+	food: "comida.webp",
+	training: "entreno-semana.webp",
+	sleep: "sueno-sol.webp",
+};
+
+// Orden en que se marca el día, como una jornada cualquiera: la noche se apunta al despertar y el día se cierra leyendo.
+// Los hábitos (h) doran la corona; las teselas (t) de entreno, sueño y comida suman aparte, como en la web.
+type Step = { kind: "h" | "t"; index: number };
+const STEPS: Step[] = [
+	{ kind: "t", index: 1 },
+	{ kind: "h", index: 0 },
+	{ kind: "h", index: 1 },
+	{ kind: "t", index: 2 },
+	{ kind: "t", index: 0 },
+	{ kind: "h", index: 2 },
+	{ kind: "h", index: 3 },
+];
+
+function AreaIcon({ area }: { area: AureliaArea }) {
+	const d = {
+		routines: "M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7",
+		training: "M3 12h18M6 8v8M3.5 9.5v5M18 8v8M20.5 9.5v5",
+		food: "M4 11h16a8 8 0 0 1-16 0M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3",
+		sleep: "M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z",
+	}[area];
+	return (
+		<svg aria-hidden="true" viewBox="0 0 24 24" className="aurelia-area-icon">
+			<path d={d} />
+		</svg>
+	);
+}
+
 /**
- * Escaparate de Aurelia: la pantalla Hoy en el móvil y, al lado, la tablilla de su web.
- * Los hábitos del día se marcan solos y cada uno dora hojas de la corona de laurel; con el último, «Dies perfectus».
+ * Escaparate de Aurelia: el móvil con la app y, al lado, la corona del día.
+ * Las tareas de hoy se marcan solas, cada una de su zona (rutinas, entreno, comida, sueño): el móvil pasa a esa
+ * pantalla y la corona dora sus hojas; con la última, «Dies perfectus» y vuelta a Hoy.
  * Corre al entrar en pantalla y empieza otro día al señalar la pieza.
  */
 export function AureliaShowcase({ image, copy }: { image: string; copy: AureliaCopy }) {
@@ -60,29 +108,35 @@ export function AureliaShowcase({ image, copy }: { image: string; copy: AureliaC
 	const inView = useInView(ref, { once: true, amount: 0.5 });
 	const reduce = useReducedMotion();
 	const [run, setRun] = useState(0);
-	const [done, setDone] = useState(0);
+	const [step, setStep] = useState(0);
 	const total = copy.habits.length;
+	const folder = image.slice(0, image.lastIndexOf("/") + 1);
 
 	useEffect(() => {
 		if (!inView) return;
 		if (reduce) {
-			const id = requestAnimationFrame(() => setDone(total));
+			const id = requestAnimationFrame(() => setStep(STEPS.length));
 			return () => cancelAnimationFrame(id);
 		}
 		let n = 0;
 		const id = window.setInterval(() => {
 			n += 1;
-			setDone(n);
-			if (n >= total) window.clearInterval(id);
+			setStep(n);
+			if (n >= STEPS.length) window.clearInterval(id);
 		}, STEP_MS);
 		return () => window.clearInterval(id);
-	}, [inView, reduce, run, total]);
+	}, [inView, reduce, run]);
 
-	const complete = done >= total;
-	const gilded = Math.round((done / total) * LEAVES.length);
+	const marked = STEPS.slice(0, step);
+	const isDone = (kind: Step["kind"], index: number) => marked.some((m) => m.kind === kind && m.index === index);
+	const done = marked.filter((m) => m.kind === "h").length;
+	const complete = step >= STEPS.length;
+	const gilded = Math.round((done / total) * PAIRS.length);
+	const last = marked[marked.length - 1];
+	const screen: AureliaArea = !last || complete || last.kind === "h" ? "routines" : copy.tiles[last.index].area;
 	const replay = () => {
 		if (reduce || !complete) return;
-		setDone(0);
+		setStep(0);
 		setRun((r) => r + 1);
 	};
 
@@ -93,7 +147,7 @@ export function AureliaShowcase({ image, copy }: { image: string; copy: AureliaC
 					{STEMS.map((d) => (
 						<path key={d} d={d} />
 					))}
-					{LEAVES.map((transform) => (
+					{PAIRS.flat().map((transform) => (
 						<g key={transform} transform={transform}>
 							<path d={LEAF} />
 							<path d={VEIN} />
@@ -102,14 +156,18 @@ export function AureliaShowcase({ image, copy }: { image: string; copy: AureliaC
 				</svg>
 				<div className="relative hidden sm:block">
 					<div className="aurelia-phone absolute left-[16%] top-[9%] w-[78%] overflow-hidden">
-						<Image
-							src={withBasePath(encodeURI(image))}
-							alt={copy.phoneAlt}
-							width={780}
-							height={1688}
-							sizes="(min-width: 1024px) 18vw, 30vw"
-							className="block h-auto w-full"
-						/>
+						{SCREENS.map((area) => (
+							<Image
+								key={area}
+								src={withBasePath(encodeURI(folder + SCREEN_FILE[area]))}
+								alt={area === screen ? copy.screens[area] : ""}
+								aria-hidden={area === screen ? undefined : true}
+								width={780}
+								height={1688}
+								sizes="(min-width: 1024px) 18vw, 30vw"
+								className={cn("aurelia-screen block h-auto w-full", area !== "routines" && "absolute inset-0", area === screen && "is-on")}
+							/>
+						))}
 					</div>
 				</div>
 				<div className="relative grid grid-cols-[44%_minmax(0,1fr)] items-center gap-x-[4%] px-[5%] sm:grid-cols-1 sm:content-center sm:justify-items-center sm:gap-y-[4%] sm:px-[8%]">
@@ -125,20 +183,20 @@ export function AureliaShowcase({ image, copy }: { image: string; copy: AureliaC
 							{STEMS.map((d) => (
 								<path key={d} d={d} className="aurelia-stem" />
 							))}
-							{LEAVES.map((transform, i) => (
-								<g
-									key={transform}
-									transform={transform}
-									className={cn("aurelia-leaf", i < gilded && "is-gold")}
-									style={{ "--i": i % 8 } as CSSProperties}
-								>
-									<path d={LEAF} />
-									<path d={VEIN} className="aurelia-vein" />
+							{PAIRS.map((pair, i) => (
+								<g key={pair[0]} className={cn("aurelia-leaf", i < gilded && "is-gold")} style={{ "--i": i % 8 } as CSSProperties}>
+									{pair.map((transform) => (
+										<g key={transform} transform={transform}>
+											<path d={LEAF} />
+											<path d={VEIN} className="aurelia-vein" />
+										</g>
+									))}
 								</g>
 							))}
-							<g transform={`translate(${C} ${C + R + 2})`} className="aurelia-bow">
-								<path d="M-3,0 C-14,-9 -24,-2 -16,5 C-11,8 -6,4 -3,0Z M3,0 C14,-9 24,-2 16,5 C11,8 6,4 3,0Z" />
-								<circle r="3.2" />
+							<g transform={BOW_AT} className="aurelia-bow">
+								<path d={BOW} />
+								<path d={BOW_TAILS} className="aurelia-bow-tails" />
+								<circle r="3.4" />
 							</g>
 						</svg>
 						<figcaption className="absolute inset-0 grid place-content-center text-center">
@@ -152,20 +210,32 @@ export function AureliaShowcase({ image, copy }: { image: string; copy: AureliaC
 					<div className="w-full">
 						<p className={cn(cinzel.className, "aurelia-today mb-1.5")}>{copy.today}</p>
 						<ul className="grid gap-1">
-							{copy.habits.map((habit, i) => {
-								const on = done > i;
+							{copy.habits.map((habit, i) => (
+								<li key={habit.name} className={cn("aurelia-habit", isDone("h", i) && "is-done")}>
+									<span aria-hidden="true" className="aurelia-check">
+										<svg viewBox="0 0 24 24">
+											<path d="M5 12.5l4.5 4.5L19 7.5" />
+										</svg>
+									</span>
+									<span className="min-w-0 truncate">
+										{habit.name}
+										<small className="aurelia-detail hidden sm:inline"> · {habit.detail}</small>
+									</span>
+									<span aria-hidden="true" className="aurelia-xp tabular hidden sm:inline">+10</span>
+								</li>
+							))}
+						</ul>
+						<ul className="mt-1 grid grid-cols-3 gap-1">
+							{copy.tiles.map((tile, i) => {
+								const on = isDone("t", i);
 								return (
-									<li key={`${habit.name}-${i}`} className={cn("aurelia-habit", on && "is-done")}>
-										<span aria-hidden="true" className="aurelia-check">
-											<svg viewBox="0 0 24 24">
-												<path d="M5 12.5l4.5 4.5L19 7.5" />
-											</svg>
+									<li key={tile.area} className={cn("aurelia-tile", on && "is-done")}>
+										<span className="flex items-center justify-between gap-1">
+											<AreaIcon area={tile.area} />
+											{tile.xp ? <span aria-hidden="true" className="aurelia-xp tabular hidden sm:inline">+{tile.xp}</span> : null}
 										</span>
-										<span className="min-w-0 truncate">
-											{habit.name}
-											<small className="aurelia-detail hidden sm:inline"> · {habit.detail}</small>
-										</span>
-										<span aria-hidden="true" className="aurelia-xp tabular hidden sm:inline">+10</span>
+										<b className={cn(cinzel.className, "aurelia-tile-title")}>{tile.title}</b>
+										<span className="aurelia-tile-text hidden truncate sm:block">{on ? tile.done : tile.todo}</span>
 									</li>
 								);
 							})}

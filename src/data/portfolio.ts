@@ -527,7 +527,7 @@ export const projects: Project[] = [
     showcase: "aurelia",
     mascot: "inscription",
     description:
-      "App de bienestar inspirada en Marco Aurelio: hábitos y rutinas, entreno con sesión en directo y progresión de pesos, comida con la foto del plato analizada por IA y peso con previsión de llegada. Cada día cumplido dora una corona de laurel y se asciende de Tirón a Emperador. Se instala desde el navegador, gratis y sin cuentas.",
+      "App de bienestar inspirada en Marco Aurelio: hábitos y rutinas, entreno con sesión en directo y progresión de pesos, comida con la foto del plato analizada por IA, sueño en un reloj de 24 horas y peso con previsión de llegada. Cada día cumplido dora una corona de laurel y se asciende de Tirón a Emperador. Se instala desde el navegador, gratis y sin cuentas.",
     image: "/images/proyectos/aurelia/hoy.webp",
     logo: "/images/proyectos/aurelia/icono.svg",
     tech: [
