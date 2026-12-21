@@ -562,6 +562,17 @@ export const projects: Project[] = [
     },
   },
   {
+    title: "Del electrón al píxel",
+    description:
+      "Web didáctica que explica cómo funciona un ordenador bajando con el scroll: de la tensión en un cable al transistor, las puertas lógicas y el píxel en pantalla. Mientras lees, una torre de PC en 3D se monta pieza a pieza, con tus manos y en el orden de un montaje real. Una CPU de juguete de 8 bits, con 32 bytes de memoria y una pantalla de 8 × 8, ejecuta el programa del dibujo que elijas, y al final puedes girar el PC y abrir cada pieza.",
+    image: "/images/proyectos/electron/portada.webp",
+    tech: ["HTML", "CSS", "JavaScript sin build", "Three.js", "Web Audio", "CSP estricta", "Playwright"],
+    links: {
+      demo: "https://electron.alonsovine.com/",
+      code: "https://github.com/AlonsoVine/del-electron-al-pixel",
+    },
+  },
+  {
     title: "Jardín Digital",
     featured: true,
     description:

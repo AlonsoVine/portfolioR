@@ -68,7 +68,7 @@ export const es = {
       personal: {
         label: "Personales",
         description:
-          "Seis proyectos escogidos entre los más de {projects} que tengo en GitHub. Código abierto y, cuando existe, demo en vivo.",
+          "Siete proyectos escogidos entre los más de {projects} que tengo en GitHub. Código abierto y, cuando existe, demo en vivo.",
       },
       professional: {
         label: "Profesionales",
@@ -157,6 +157,7 @@ export const es = {
         project.title === "Prensa" ||
         project.title === "Liberty" ||
         project.title === "Aurelia" ||
+        project.title === "Del electrón al píxel" ||
         project.title === "Jardín Digital" ||
         project.title === "PhotoDateRenamer"
           ? "Ver web"

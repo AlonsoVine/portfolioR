@@ -243,7 +243,7 @@ export const en = {
       personal: {
         label: "Personal",
         description:
-          "Six projects picked from the more than {projects} I keep on GitHub. Open source and, where there is one, a live demo.",
+          "Seven projects picked from the more than {projects} I keep on GitHub. Open source and, where there is one, a live demo.",
       },
       professional: {
         label: "Professional",
@@ -352,6 +352,7 @@ export const en = {
         p.title === "Prensa" ||
         p.title === "Liberty" ||
         p.title === "Aurelia" ||
+        p.title === "Del electrón al píxel" ||
         p.title === "Jardín Digital" ||
         p.title === "PhotoDateRenamer"
           ? "View website"
@@ -386,6 +387,8 @@ export const en = {
             ]
           : p.title === "Aurelia"
           ? ["Installable PWA", "React", "Vite", "Node.js", "SQLite", "Claude API", "Push notifications", "Docker", "No accounts"]
+          : p.title === "Del electrón al píxel"
+          ? ["HTML", "CSS", "No-build JavaScript", "Three.js", "Web Audio", "Strict CSP", "Playwright"]
           : p.title === "PhotoDateRenamer"
           ? ["Browser", "EXIF metadata", "Local processing", "Batch renaming"]
           : p.tech,
@@ -396,6 +399,8 @@ export const en = {
           ? "Desktop app for managing household wealth: bring accounts, investments, property and debt together, and track income, spending and performance over time. Private by design: runs locally, with no accounts or servers."
           : p.title === "Aurelia"
           ? "Wellbeing app inspired by Marcus Aurelius: habits and routines, training with a live session and weight progression, meals with the plate photo analysed by AI, sleep on a 24-hour clock, and weight with a projected arrival date. Every completed day gilds a laurel crown and you rise from Tiro to Emperor. Installs from the browser, free and with no accounts."
+          : p.title === "Del electrón al píxel"
+          ? "A scroll-driven explainer of how a computer works: from the voltage in a wire to the transistor, logic gates and the pixel on screen. As you read, a 3D PC tower is built piece by piece, by your own hands and in the order of a real build. A toy 8-bit CPU, with 32 bytes of memory and an 8 × 8 screen, runs the program for the drawing you pick, and at the end you can spin the PC and open every part."
           : p.title === "Jardín Digital"
           ? "Handcrafted web app to record and accompany the life of plants. Includes KPI dashboard, dynamic search/filters, export to JSON/TXT/CSV, light/dark theme, ambient sound and floating leaves."
           : p.title === "PhotoDateRenamer"
