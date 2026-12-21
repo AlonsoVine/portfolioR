@@ -53,8 +53,8 @@ export type Project = {
   /** Línea que sustituye a los enlaces cuando no hay demo ni código públicos (encargos de cliente). */
   note?: string;
   /** Mascota sentada sobre el filete superior de la fila (el gato del pie de la web de la finca). */
-  /** `tuner`: afinador bajo el título (la web de la violinista). `inscription`: fecha romana con laurel (Aurelia). */
-  mascot?: "cat" | "tuner" | "inscription";
+  /** `tuner`: afinador bajo el título (la web de la violinista). `inscription`: fecha romana con laurel (Aurelia). `pixel`: pantalla de 8 × 8 que pinta un corazón (Del electrón al píxel). */
+  mascot?: "cat" | "tuner" | "inscription" | "pixel";
   links: {
     demo?: string;
     code?: string;
@@ -563,6 +563,7 @@ export const projects: Project[] = [
   },
   {
     title: "Del electrón al píxel",
+    mascot: "pixel",
     description:
       "Web didáctica que explica cómo funciona un ordenador bajando con el scroll: de la tensión en un cable al transistor, las puertas lógicas y el píxel en pantalla. Mientras lees, una torre de PC en 3D se monta pieza a pieza, con tus manos y en el orden de un montaje real. Una CPU de juguete de 8 bits, con 32 bytes de memoria y una pantalla de 8 × 8, ejecuta el programa del dibujo que elijas, y al final puedes girar el PC y abrir cada pieza.",
     image: "/images/proyectos/electron/portada.webp",

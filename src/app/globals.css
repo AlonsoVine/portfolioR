@@ -2426,3 +2426,71 @@ article:is(:hover, :focus-within) .aurelia-inscription-plain {
   .aurelia-inscription-leaf,
   .aurelia-inscription-plain { transition: none; }
 }
+
+/* Del electrón al píxel: la pantalla de 8 × 8 de su CPU de juguete junto al título.
+   Colores de la web del proyecto; como la corona de Aurelia, es un objeto y vale igual en claro y en oscuro. */
+:root {
+  --electron-case: #1f1a35;
+  --electron-off: #2e2850;
+  --electron-on: #f0b13b;
+  --electron-edge: #4a4178;
+}
+
+.pixel-heart-case {
+  fill: var(--electron-case);
+  stroke: var(--electron-edge);
+  stroke-width: 0.22;
+}
+
+.pixel-heart-px {
+  fill: var(--electron-off);
+  transition: fill 0.12s ease;
+}
+
+.pixel-heart-art {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pixel-heart-cursor {
+  fill: var(--electron-on);
+  animation: pixel-heart-blink 1.1s steps(1) infinite;
+}
+
+/* El programa recorre la memoria en orden: cada píxel se enciende cuando le llega su byte */
+article:is(:hover, :focus-within) .pixel-heart-px[data-on] {
+  fill: var(--electron-on);
+  transition-delay: calc(var(--i, 0) * 12ms);
+}
+
+article:is(:hover, :focus-within) .pixel-heart-art {
+  animation: pixel-heart-beat 0.6s ease-out 0.85s;
+}
+
+article:is(:hover, :focus-within) .pixel-heart-cursor {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes pixel-heart-blink {
+  50% { opacity: 0; }
+}
+
+@keyframes pixel-heart-beat {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.12); }
+  55% { transform: scale(0.97); }
+}
+
+/* Sin ratón no hay fila que señalar: el corazón ya está pintado */
+@media (hover: none) {
+  .pixel-heart-px[data-on] { fill: var(--electron-on); }
+  .pixel-heart-cursor { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-heart-cursor { animation: none; }
+  .pixel-heart-px { transition: none; }
+  article:is(:hover, :focus-within) .pixel-heart-px[data-on] { transition-delay: 0s; }
+  article:is(:hover, :focus-within) .pixel-heart-art { animation: none; }
+}
